@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NoahFace — Enterprise Facial Recognition & Identity Verification</title>
+<meta name="description" content="Fast, accurate, and secure identity verification powered by facial recognition. Trusted by enterprises worldwide.">
+<meta property="og:title" content="NoahFace — Enterprise Facial Recognition & Identity Verification">
+<meta property="og:description" content="Fast, accurate, and secure identity verification powered by facial recognition.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#0B0E1A;--bg-alt:#0E1125;--surface:#131729;--surface-el:#1A1F38;--surface-hover:#1E2445;
+--accent:#4F8EF7;--accent-light:#7AAFFF;--accent-glow:rgba(79,142,247,.15);--accent-glow-s:rgba(79,142,247,.3);
+--success:#34D399;--warning:#FBBF24;--danger:#EF4444;
+--tp:#F0F2F8;--ts:#C4C9DB;--tm:#6B7394;
+--border:#1E2340;--border-l:#2A3055;--white:#FFF;
+--fd:'Outfit',sans-serif;--fb:'DM Sans',sans-serif;
+--fs-hero:clamp(2.6rem,5.5vw,4.5rem);--fs-h1:clamp(2rem,4vw,3.2rem);--fs-h2:clamp(1.7rem,3vw,2.4rem);
+--fs-h3:clamp(1.25rem,2vw,1.5rem);--fs-h4:1.125rem;--fs-body:1rem;--fs-lg:1.1rem;--fs-sm:.875rem;--fs-xs:.75rem;
+--sp-xs:.5rem;--sp-sm:1rem;--sp-md:1.5rem;--sp-lg:2.5rem;--sp-xl:4rem;--sp-2xl:6rem;--sp-3xl:8rem;
+--max:1200px;--max-w:1400px;--max-n:800px;
+--r-sm:6px;--r-md:10px;--r-lg:16px;--r-xl:24px;--r-full:9999px;
+--ease:cubic-bezier(.16,1,.3,1);--dur:300ms;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{font-family:var(--fb);font-size:var(--fs-body);line-height:1.7;color:var(--ts);background:var(--bg);overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.03'/%3E%3C/svg%3E");pointer-events:none;z-index:9999}
+img,svg{display:block;max-width:100%}a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none}ul,ol{list-style:none}
+h1,h2,h3,h4,h5,h6{font-family:var(--fd);font-weight:600;color:var(--tp);line-height:1.2}
+.container{width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--sp-md)}
+.container--wide{max-width:var(--max-w)}
+.padding-section{padding:var(--sp-2xl) 0}.padding-section--large{padding:var(--sp-3xl) 0}.padding-section--small{padding:var(--sp-xl) 0}
+.c-badge{display:inline-flex;align-items:center;gap:.4rem;font-family:var(--fd);font-size:var(--fs-xs);font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding:.4rem 1rem;border-radius:var(--r-full);background:var(--accent-glow);color:var(--accent);border:1px solid rgba(79,142,247,.2)}
+.c-button{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font-family:var(--fd);font-weight:500;font-size:var(--fs-sm);letter-spacing:.02em;padding:.75rem 1.75rem;border-radius:var(--r-full);transition:all var(--dur) var(--ease);white-space:nowrap;cursor:pointer}
+.c-button--primary{background:var(--accent);color:var(--white);box-shadow:0 0 0 0 var(--accent-glow)}
+.c-button--primary:hover{background:var(--accent-light);box-shadow:0 0 30px var(--accent-glow-s);transform:translateY(-1px)}
+.c-button--secondary{background:transparent;color:var(--tp);border:1px solid var(--border-l)}
+.c-button--secondary:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-glow)}
+.c-button--ghost{background:transparent;color:var(--tm);padding:.5rem 1rem}.c-button--ghost:hover{color:var(--tp)}
+.c-button--large{padding:1rem 2.25rem;font-size:var(--fs-body)}
+.c-button--white{background:var(--white);color:var(--bg);font-weight:600}.c-button--white:hover{background:#e0e0e0;transform:translateY(-1px)}
+.c-button--full{width:100%;justify-content:center}
+.c-button svg{width:16px;height:16px;transition:transform .2s var(--ease)}.c-button:hover svg{transform:translateX(3px)}
+.c-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:var(--sp-lg);transition:all var(--dur) var(--ease)}
+.c-card:hover{border-color:var(--border-l);background:var(--surface-el);transform:translateY(-4px);box-shadow:0 8px 40px rgba(0,0,0,.5),0 0 40px var(--accent-glow)}
+.c-card__icon{width:48px;height:48px;border-radius:var(--r-md);background:var(--accent-glow);display:flex;align-items:center;justify-content:center;margin-bottom:var(--sp-md)}
+.c-card__icon svg{width:24px;height:24px;color:var(--accent)}
+.c-card__title{font-family:var(--fd);font-size:var(--fs-h4);font-weight:600;color:var(--tp);margin-bottom:var(--sp-xs)}
+.c-card__text{font-size:var(--fs-sm);color:var(--tm);line-height:1.6}
+.c-card--link{cursor:pointer}.c-card--link:hover{border-color:var(--accent)}
+
+/* NAV */
+.section-nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:1rem 0;transition:all var(--dur) var(--ease);background:transparent}
+.section-nav.is-scrolled{background:rgba(11,14,26,.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:.65rem 0;box-shadow:0 4px 30px rgba(0,0,0,.3)}
+.c-nav__inner{display:flex;align-items:center;justify-content:space-between;max-width:var(--max-w);margin:0 auto;padding:0 var(--sp-md)}
+.c-nav__logo{font-family:var(--fd);font-size:1.5rem;font-weight:700;color:var(--tp);letter-spacing:-.02em;display:flex;align-items:center;gap:.5rem;cursor:pointer}
+.c-nav__logo-mark{width:32px;height:32px;background:var(--accent);border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;position:relative}
+.c-nav__logo-mark::after{content:'';width:14px;height:14px;border:2px solid var(--white);border-radius:50%}
+.c-nav__links{display:flex;align-items:center;gap:.25rem}
+.c-nav__link{font-family:var(--fd);font-size:var(--fs-sm);font-weight:400;color:var(--tm);padding:.5rem 1rem;border-radius:var(--r-sm);transition:all .2s var(--ease);cursor:pointer;position:relative;background:none;border:none}
+.c-nav__link:hover,.c-nav__link.is-current{color:var(--tp);background:var(--surface)}
+.c-nav__link.is-current::after{content:'';position:absolute;bottom:2px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:var(--accent)}
+.c-nav__actions{display:flex;align-items:center;gap:.75rem}
+.c-nav__hamburger{display:none;flex-direction:column;gap:5px;padding:8px;z-index:1001}
+.c-nav__hamburger span{display:block;width:22px;height:2px;background:var(--tp);border-radius:2px;transition:all var(--dur) var(--ease)}
+.c-nav__hamburger.is-open span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.c-nav__hamburger.is-open span:nth-child(2){opacity:0}
+.c-nav__hamburger.is-open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+.c-nav__mobile-overlay{display:none;position:fixed;inset:0;background:rgba(11,14,26,.98);backdrop-filter:blur(20px);z-index:999;flex-direction:column;align-items:center;justify-content:center;gap:1rem;opacity:0;transition:opacity var(--dur) var(--ease)}
+.c-nav__mobile-overlay.is-open{display:flex;opacity:1}
+.c-nav__mobile-overlay .c-nav__link{font-size:var(--fs-h3);padding:.75rem 1.5rem}
+
+/* HERO */
+.section-hero{position:relative;min-height:100vh;display:flex;align-items:center;padding-top:6rem;overflow:hidden}
+.section-hero::before{content:'';position:absolute;top:-20%;left:-10%;width:70%;height:80%;background:radial-gradient(ellipse,rgba(79,142,247,.08) 0%,transparent 70%);pointer-events:none}
+.c-hero__grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-3xl);align-items:center;position:relative;z-index:1}
+.c-hero__content{max-width:600px}
+.c-hero__headline{font-size:var(--fs-hero);font-weight:700;letter-spacing:-.03em;line-height:1.05;margin-bottom:var(--sp-md)}
+.c-hero__headline span{background:linear-gradient(135deg,var(--accent),var(--accent-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.c-hero__subtext{font-size:var(--fs-lg);color:var(--tm);line-height:1.7;margin-bottom:var(--sp-lg);max-width:500px}
+.c-hero__actions{display:flex;align-items:center;gap:var(--sp-sm);flex-wrap:wrap}
+.c-hero__visual{position:relative;display:flex;align-items:center;justify-content:center}
+.c-hero__visual-placeholder{width:100%;aspect-ratio:4/3;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.c-face-scan{width:200px;height:200px;position:relative}
+.c-face-scan__frame{position:absolute;inset:0;border:2px solid var(--accent);border-radius:var(--r-lg);opacity:.6}
+.c-face-scan__corner{position:absolute;width:24px;height:24px;border-color:var(--accent);border-style:solid;border-width:0}
+.c-face-scan__corner--tl{top:-2px;left:-2px;border-top-width:3px;border-left-width:3px;border-top-left-radius:8px}
+.c-face-scan__corner--tr{top:-2px;right:-2px;border-top-width:3px;border-right-width:3px;border-top-right-radius:8px}
+.c-face-scan__corner--bl{bottom:-2px;left:-2px;border-bottom-width:3px;border-left-width:3px;border-bottom-left-radius:8px}
+.c-face-scan__corner--br{bottom:-2px;right:-2px;border-bottom-width:3px;border-right-width:3px;border-bottom-right-radius:8px}
+.c-face-scan__line{position:absolute;left:10%;right:10%;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);animation:scanLine 3s ease-in-out infinite;opacity:.8}
+@keyframes scanLine{0%,100%{top:15%;opacity:.3}50%{top:80%;opacity:.8}}
+.c-face-scan__circle{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:80px;height:80px;border:1px solid rgba(79,142,247,.3);border-radius:50%;animation:pulse 2s ease-in-out infinite}
+.c-face-scan__circle:nth-child(2){width:110px;height:110px;animation-delay:.5s}
+@keyframes pulse{0%,100%{opacity:.2;transform:translate(-50%,-50%) scale(1)}50%{opacity:.5;transform:translate(-50%,-50%) scale(1.05)}}
+.c-hero__float{position:absolute;background:var(--surface-el);border:1px solid var(--border);border-radius:var(--r-md);padding:.6rem 1rem;font-size:var(--fs-xs);font-family:var(--fd);font-weight:500;color:var(--tp);display:flex;align-items:center;gap:.5rem;box-shadow:0 4px 20px rgba(0,0,0,.4);animation:float 4s ease-in-out infinite}
+.c-hero__float--verified{top:15%;right:-5%;animation-delay:0s}
+.c-hero__float--accuracy{bottom:20%;left:-8%;animation-delay:1.5s}
+.c-hero__float--speed{bottom:8%;right:5%;animation-delay:.8s}
+.c-hero__float-dot{width:8px;height:8px;border-radius:50%;background:var(--success);flex-shrink:0}
+.c-hero__float-dot--blue{background:var(--accent)}.c-hero__float-dot--yellow{background:var(--warning)}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* LOGOS */
+.section-logos{border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--bg-alt)}
+.c-logos__label{font-family:var(--fd);font-size:var(--fs-xs);font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--tm);text-align:center;margin-bottom:var(--sp-lg)}
+.c-logos__grid{display:flex;align-items:center;justify-content:center;gap:var(--sp-xl);flex-wrap:wrap}
+.c-logos__item{width:120px;height:36px;background:var(--surface);border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;opacity:.4;transition:opacity var(--dur) var(--ease)}
+.c-logos__item:hover{opacity:.7}
+
+/* FEATURES GRID */
+.c-features__header{max-width:600px;margin:0 auto var(--sp-2xl);text-align:center}
+.c-features__header h2{margin-top:1rem}.c-features__header p{color:var(--tm);font-size:var(--fs-lg);margin-top:.75rem}
+.c-features__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-md)}
+
+/* HOW IT WORKS */
+.section-how{background:var(--bg-alt)}
+.c-how__header{max-width:600px;margin:0 auto var(--sp-2xl);text-align:center}
+.c-how__header h2{margin-top:1rem}
+.c-how__steps{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-lg);position:relative}
+.c-how__steps::before{content:'';position:absolute;top:36px;left:calc(16.66% + 24px);right:calc(16.66% + 24px);height:2px;background:linear-gradient(90deg,var(--accent),var(--border-l),var(--accent));opacity:.3}
+.c-step{text-align:center;position:relative}
+.c-step__number{width:48px;height:48px;border-radius:50%;background:var(--accent);color:var(--white);font-family:var(--fd);font-weight:700;font-size:var(--fs-lg);display:flex;align-items:center;justify-content:center;margin:0 auto var(--sp-md);position:relative;z-index:1;box-shadow:0 0 20px var(--accent-glow-s)}
+.c-step__title{font-family:var(--fd);font-size:var(--fs-h4);font-weight:600;color:var(--tp);margin-bottom:var(--sp-xs)}
+.c-step__text{font-size:var(--fs-sm);color:var(--tm);max-width:280px;margin:0 auto}
+
+/* PRODUCT HIGHLIGHT */
+.c-highlight__grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-3xl);align-items:center}
+.c-highlight__screen{width:100%;aspect-ratio:16/10;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden}
+.c-highlight__screen-bar{height:32px;background:var(--surface-el);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 12px;gap:6px}
+.c-highlight__screen-dot{width:8px;height:8px;border-radius:50%;background:var(--border-l)}
+.c-highlight__screen-dot:nth-child(1){background:#ff5f57}.c-highlight__screen-dot:nth-child(2){background:#ffbd2e}.c-highlight__screen-dot:nth-child(3){background:#28c840}
+.c-highlight__screen-content{padding:var(--sp-md);display:flex;flex-direction:column;gap:var(--sp-xs)}
+.c-highlight__screen-row{display:flex;align-items:center;gap:var(--sp-sm);padding:.5rem .75rem;background:var(--bg-alt);border-radius:var(--r-sm);font-size:var(--fs-xs);font-family:var(--fd)}
+.c-highlight__screen-status{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.c-highlight__screen-status--green{background:var(--success)}.c-highlight__screen-status--blue{background:var(--accent)}.c-highlight__screen-status--yellow{background:var(--warning)}
+.c-highlight__content{max-width:500px}
+.c-highlight__content h2{font-size:var(--fs-h2);margin-bottom:var(--sp-md)}
+.c-highlight__content>p{color:var(--tm);margin-bottom:var(--sp-lg);font-size:var(--fs-lg)}
+.c-highlight__list{display:flex;flex-direction:column;gap:var(--sp-md)}
+.c-highlight__list-item{display:flex;align-items:flex-start;gap:var(--sp-sm)}
+.c-highlight__list-icon{width:24px;height:24px;border-radius:50%;background:rgba(52,211,153,.1);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.c-highlight__list-icon svg{width:14px;height:14px;color:var(--success)}
+.c-highlight__list-text strong{display:block;font-family:var(--fd);font-weight:600;color:var(--tp);font-size:var(--fs-body);margin-bottom:2px}
+.c-highlight__list-text span{font-size:var(--fs-sm);color:var(--tm)}
+
+/* TESTIMONIALS */
+.section-testimonials{background:var(--bg-alt)}
+.c-testimonials__header{max-width:600px;margin:0 auto var(--sp-2xl);text-align:center}
+.c-testimonials__header h2{margin-top:1rem}
+.c-testimonials__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-md)}
+.c-testimonial{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:var(--sp-lg);display:flex;flex-direction:column;transition:all var(--dur) var(--ease)}
+.c-testimonial:hover{border-color:var(--border-l);transform:translateY(-4px);box-shadow:0 8px 40px rgba(0,0,0,.5)}
+.c-testimonial__stars{display:flex;gap:2px;margin-bottom:var(--sp-md)}
+.c-testimonial__stars svg{width:16px;height:16px;color:var(--warning)}
+.c-testimonial__quote{font-size:var(--fs-body);color:var(--ts);line-height:1.7;flex:1;margin-bottom:var(--sp-lg);font-style:italic}
+.c-testimonial__author{display:flex;align-items:center;gap:var(--sp-sm);border-top:1px solid var(--border);padding-top:var(--sp-md)}
+.c-testimonial__avatar{width:44px;height:44px;border-radius:50%;background:var(--surface-el);border:1px solid var(--border-l);display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-weight:600;font-size:var(--fs-sm);color:var(--accent);flex-shrink:0}
+.c-testimonial__name{font-family:var(--fd);font-weight:600;font-size:var(--fs-sm);color:var(--tp)}
+.c-testimonial__role{font-size:var(--fs-xs);color:var(--tm)}
+
+/* STATS */
+.section-stats{position:relative;overflow:hidden}
+.section-stats::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(79,142,247,.06) 0%,transparent 50%,rgba(52,211,153,.04) 100%);pointer-events:none}
+.c-stats__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--sp-md);position:relative}
+.c-stat{text-align:center;padding:var(--sp-lg) var(--sp-sm);border-radius:var(--r-lg);background:var(--surface);border:1px solid var(--border);transition:all var(--dur) var(--ease)}
+.c-stat:hover{border-color:var(--accent);box-shadow:0 0 40px var(--accent-glow)}
+.c-stat__number{font-family:var(--fd);font-size:var(--fs-h1);font-weight:700;color:var(--accent);letter-spacing:-.02em;margin-bottom:var(--sp-xs)}
+.c-stat__label{font-size:var(--fs-sm);color:var(--tm);font-weight:500}
+
+/* CTA BLOCK */
+.c-cta-block{border-radius:var(--r-xl);padding:var(--sp-3xl) var(--sp-xl);text-align:center;position:relative;overflow:hidden}
+.c-cta-block--dark{background:var(--surface);border:1px solid var(--border)}
+.c-cta-block--dark::before{content:'';position:absolute;top:-50%;left:-20%;width:80%;height:100%;background:radial-gradient(ellipse,rgba(79,142,247,.08) 0%,transparent 70%);pointer-events:none}
+.c-cta-block__content{position:relative;z-index:1}
+.c-cta-block h2{font-size:var(--fs-h2);margin-bottom:var(--sp-sm)}
+.c-cta-block p{color:var(--tm);font-size:var(--fs-lg);max-width:500px;margin:0 auto var(--sp-lg)}
+.c-cta-block__actions{display:flex;align-items:center;justify-content:center;gap:var(--sp-sm);flex-wrap:wrap}
+
+/* FOOTER */
+.section-footer{border-top:1px solid var(--border);background:var(--bg-alt)}
+.c-footer__grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:var(--sp-xl)}
+.c-footer__brand{max-width:300px}
+.c-footer__logo{font-family:var(--fd);font-size:1.3rem;font-weight:700;color:var(--tp);margin-bottom:var(--sp-sm);display:flex;align-items:center;gap:.5rem}
+.c-footer__logo-mark{width:28px;height:28px;background:var(--accent);border-radius:5px;display:flex;align-items:center;justify-content:center}
+.c-footer__desc{font-size:var(--fs-sm);color:var(--tm);line-height:1.6;margin-bottom:var(--sp-md)}
+.c-footer__social{display:flex;gap:.75rem}
+.c-footer__social a{width:36px;height:36px;border-radius:var(--r-sm);background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--tm);transition:all .2s var(--ease)}
+.c-footer__social a:hover{color:var(--accent);border-color:var(--accent);background:var(--accent-glow)}
+.c-footer__social svg{width:16px;height:16px}
+.c-footer__column h4{font-family:var(--fd);font-size:var(--fs-sm);font-weight:600;color:var(--tp);margin-bottom:var(--sp-md);letter-spacing:.04em}
+.c-footer__column ul{display:flex;flex-direction:column;gap:.6rem}
+.c-footer__column a{font-size:var(--fs-sm);color:var(--tm);transition:color .2s var(--ease);cursor:pointer}.c-footer__column a:hover{color:var(--tp)}
+.c-footer__bottom{display:flex;align-items:center;justify-content:space-between;padding-top:var(--sp-lg);margin-top:var(--sp-xl);border-top:1px solid var(--border)}
+.c-footer__copyright{font-size:var(--fs-xs);color:var(--tm)}
+.c-footer__legal{display:flex;gap:var(--sp-md)}
+.c-footer__legal a{font-size:var(--fs-xs);color:var(--tm);transition:color .2s;cursor:pointer}.c-footer__legal a:hover{color:var(--tp)}
+
+/* PAGE-SPECIFIC */
+.page-hero{padding:8rem 0 var(--sp-2xl);text-align:center;position:relative;overflow:hidden}
+.page-hero::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:60%;height:100%;background:radial-gradient(ellipse,rgba(79,142,247,.06) 0%,transparent 70%);pointer-events:none}
+.page-hero h1{font-size:var(--fs-h1);margin-bottom:var(--sp-sm);position:relative}
+.page-hero p{font-size:var(--fs-lg);color:var(--tm);max-width:600px;margin:0 auto;position:relative}
+
+/* GRID HELPERS */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-2xl);align-items:center}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-md)}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--sp-md)}
+.text-block h2{font-size:var(--fs-h2);margin-bottom:var(--sp-md)}
+.text-block p{color:var(--tm);font-size:var(--fs-lg);line-height:1.8}
+
+/* TIMELINE */
+.c-timeline{position:relative;padding-left:var(--sp-xl)}
+.c-timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--accent),var(--border))}
+.c-timeline__item{position:relative;padding-bottom:var(--sp-xl)}
+.c-timeline__item:last-child{padding-bottom:0}
+.c-timeline__dot{position:absolute;left:calc(-1 * var(--sp-xl) - 5px);top:4px;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent-glow-s)}
+.c-timeline__year{font-family:var(--fd);font-size:var(--fs-xs);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:var(--sp-xs)}
+.c-timeline__title{font-family:var(--fd);font-size:var(--fs-h4);font-weight:600;color:var(--tp);margin-bottom:var(--sp-xs)}
+.c-timeline__text{font-size:var(--fs-sm);color:var(--tm);line-height:1.6}
+
+/* TEAM */
+.c-team-card{text-align:center;padding:var(--sp-lg) var(--sp-sm);background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);transition:all var(--dur) var(--ease)}
+.c-team-card:hover{border-color:var(--border-l);transform:translateY(-4px);box-shadow:0 8px 40px rgba(0,0,0,.5)}
+.c-team-card__photo{width:80px;height:80px;border-radius:50%;background:var(--surface-el);border:2px solid var(--border-l);margin:0 auto var(--sp-md);display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-weight:700;font-size:var(--fs-h3);color:var(--accent)}
+.c-team-card__name{font-family:var(--fd);font-weight:600;color:var(--tp);margin-bottom:2px}
+.c-team-card__role{font-size:var(--fs-sm);color:var(--tm);margin-bottom:var(--sp-sm)}
+.c-team-card__link{color:var(--accent);font-size:var(--fs-xs);font-weight:500;cursor:pointer}.c-team-card__link:hover{opacity:.7}
+
+/* VALUES */
+.c-value-card{padding:var(--sp-lg);background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);transition:all var(--dur) var(--ease)}
+.c-value-card:hover{border-color:var(--border-l);transform:translateY(-2px)}
+.c-value-card__icon{width:48px;height:48px;border-radius:var(--r-md);background:var(--accent-glow);display:flex;align-items:center;justify-content:center;margin-bottom:var(--sp-md)}
+.c-value-card__icon svg{width:24px;height:24px;color:var(--accent)}
+.c-value-card h3{font-size:var(--fs-h4);margin-bottom:var(--sp-xs)}
+.c-value-card p{font-size:var(--fs-sm);color:var(--tm);line-height:1.6}
+
+/* CONTACT FORM */
+.c-form{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);padding:var(--sp-xl)}
+.c-form__group{margin-bottom:var(--sp-md)}
+.c-form__label{display:block;font-family:var(--fd);font-size:var(--fs-sm);font-weight:500;color:var(--ts);margin-bottom:.5rem}
+.c-form__input,.c-form__select,.c-form__textarea{width:100%;padding:.75rem 1rem;font-family:var(--fb);font-size:var(--fs-body);color:var(--tp);background:var(--bg-alt);border:1px solid var(--border);border-radius:var(--r-md);transition:border-color .2s,box-shadow .2s;outline:none}
+.c-form__input:focus,.c-form__select:focus,.c-form__textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
+.c-form__input::placeholder,.c-form__textarea::placeholder{color:var(--tm)}
+.c-form__select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%236B7394' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center;padding-right:2.5rem}
+.c-form__textarea{resize:vertical;min-height:120px}
+.c-form__row{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-md)}
+.c-contact-info{display:flex;flex-direction:column;gap:var(--sp-lg)}
+.c-contact-info__item{display:flex;align-items:flex-start;gap:var(--sp-sm)}
+.c-contact-info__icon{width:40px;height:40px;border-radius:var(--r-md);background:var(--accent-glow);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.c-contact-info__icon svg{width:18px;height:18px;color:var(--accent)}
+.c-contact-info__label{font-size:var(--fs-xs);color:var(--tm);text-transform:uppercase;letter-spacing:.06em;font-weight:500;margin-bottom:2px}
+.c-contact-info__value{font-family:var(--fd);font-weight:500;color:var(--tp);font-size:var(--fs-body)}
+
+/* FAQ */
+.c-faq__item{border:1px solid var(--border);border-radius:var(--r-md);margin-bottom:var(--sp-sm);overflow:hidden;transition:border-color .2s}
+.c-faq__item:hover{border-color:var(--border-l)}.c-faq__item.is-open{border-color:var(--accent)}
+.c-faq__question{width:100%;padding:var(--sp-md);display:flex;align-items:center;justify-content:space-between;font-family:var(--fd);font-size:var(--fs-body);font-weight:500;color:var(--tp);text-align:left;background:var(--surface);transition:background .2s;cursor:pointer;border:none}
+.c-faq__question:hover{background:var(--surface-el)}
+.c-faq__icon{width:24px;height:24px;display:flex;align-items:center;justify-content:center;transition:transform var(--dur) var(--ease);flex-shrink:0;color:var(--tm)}
+.c-faq__item.is-open .c-faq__icon{transform:rotate(45deg);color:var(--accent)}
+.c-faq__answer{max-height:0;overflow:hidden;transition:max-height var(--dur) var(--ease)}
+.c-faq__item.is-open .c-faq__answer{max-height:400px}
+.c-faq__answer-inner{padding:0 var(--sp-md) var(--sp-md);font-size:var(--fs-sm);color:var(--tm);line-height:1.7}
+
+/* BLOG */
+.c-blog-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;transition:all var(--dur) var(--ease);cursor:pointer}
+.c-blog-card:hover{border-color:var(--border-l);transform:translateY(-4px);box-shadow:0 8px 40px rgba(0,0,0,.5)}
+.c-blog-card__image{width:100%;aspect-ratio:16/9;background:var(--surface-el);display:flex;align-items:center;justify-content:center;color:var(--tm);font-size:var(--fs-xs);overflow:hidden}
+.c-blog-card__image-inner{width:100%;height:100%;background:linear-gradient(135deg,var(--surface-el),var(--surface-hover));display:flex;align-items:center;justify-content:center}
+.c-blog-card__body{padding:var(--sp-md)}
+.c-blog-card__meta{display:flex;align-items:center;gap:var(--sp-sm);margin-bottom:var(--sp-sm)}
+.c-blog-card__category{font-size:var(--fs-xs);font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
+.c-blog-card__date{font-size:var(--fs-xs);color:var(--tm)}
+.c-blog-card__title{font-family:var(--fd);font-size:var(--fs-h4);font-weight:600;color:var(--tp);margin-bottom:var(--sp-xs);line-height:1.3}
+.c-blog-card__excerpt{font-size:var(--fs-sm);color:var(--tm);line-height:1.6}
+.c-blog-card__read-more{display:inline-flex;align-items:center;gap:.3rem;font-size:var(--fs-sm);font-weight:500;color:var(--accent);margin-top:var(--sp-sm);transition:gap .2s}
+.c-blog-card:hover .c-blog-card__read-more{gap:.6rem}
+
+/* BLOG POST */
+.post-hero{text-align:center;padding:8rem 0 var(--sp-xl)}
+.post-hero__meta{display:flex;align-items:center;justify-content:center;gap:var(--sp-md);margin-bottom:var(--sp-md)}
+.post-hero__author{display:flex;align-items:center;gap:.5rem}
+.post-hero__author-avatar{width:36px;height:36px;border-radius:50%;background:var(--surface-el);border:1px solid var(--border-l);display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-weight:600;font-size:var(--fs-xs);color:var(--accent)}
+.post-hero h1{font-size:var(--fs-h1);max-width:800px;margin:0 auto var(--sp-md)}
+.post-body{max-width:720px;margin:0 auto;padding-bottom:var(--sp-3xl)}
+.post-body p{margin-bottom:var(--sp-md);color:var(--ts);line-height:1.8}
+.post-body h2{font-size:var(--fs-h2);margin:var(--sp-xl) 0 var(--sp-md)}
+.post-body h3{font-size:var(--fs-h3);margin:var(--sp-lg) 0 var(--sp-sm)}
+.post-body ul{margin-bottom:var(--sp-md);padding-left:1.5rem}
+.post-body ul li{margin-bottom:.5rem;color:var(--ts);list-style:disc}
+.post-body blockquote{border-left:3px solid var(--accent);padding:var(--sp-md) var(--sp-lg);background:var(--surface);border-radius:0 var(--r-md) var(--r-md) 0;margin:var(--sp-lg) 0;font-style:italic;color:var(--ts)}
+
+/* PRICING */
+.c-pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-md);align-items:start}
+.c-pricing-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);padding:var(--sp-xl);text-align:center;transition:all var(--dur) var(--ease);position:relative}
+.c-pricing-card:hover{transform:translateY(-4px);box-shadow:0 8px 40px rgba(0,0,0,.5)}
+.c-pricing-card--featured{border-color:var(--accent);background:var(--surface-el);box-shadow:0 0 60px var(--accent-glow)}
+.c-pricing-card--featured::before{content:'Most Popular';position:absolute;top:-12px;left:50%;transform:translateX(-50%);font-family:var(--fd);font-size:var(--fs-xs);font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:var(--accent);color:var(--white);padding:.3rem 1rem;border-radius:var(--r-full)}
+.c-pricing-card__name{font-family:var(--fd);font-size:var(--fs-h3);font-weight:600;color:var(--tp);margin-bottom:var(--sp-xs)}
+.c-pricing-card__desc{font-size:var(--fs-sm);color:var(--tm);margin-bottom:var(--sp-lg)}
+.c-pricing-card__price{font-family:var(--fd);font-size:var(--fs-h1);font-weight:700;color:var(--tp);margin-bottom:var(--sp-xs)}
+.c-pricing-card__price span{font-size:var(--fs-sm);font-weight:400;color:var(--tm)}
+.c-pricing-card__features{text-align:left;margin:var(--sp-lg) 0;display:flex;flex-direction:column;gap:.75rem}
+.c-pricing-card__features li{display:flex;align-items:center;gap:.5rem;font-size:var(--fs-sm);color:var(--ts)}
+.c-pricing-card__features li svg{width:16px;height:16px;color:var(--success);flex-shrink:0}
+
+/* DETAIL PAGE */
+.detail-hero{padding:8rem 0 var(--sp-2xl);position:relative;overflow:hidden}
+.detail-hero::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:80%;height:100%;background:radial-gradient(ellipse,rgba(79,142,247,.06) 0%,transparent 70%);pointer-events:none}
+.detail-hero .container{position:relative}
+.detail-hero h1{font-size:var(--fs-h1);margin-bottom:var(--sp-sm)}
+.detail-hero p{font-size:var(--fs-lg);color:var(--tm);max-width:600px}
+.breadcrumb{font-size:var(--fs-sm);color:var(--tm);margin-bottom:var(--sp-md);display:flex;align-items:center;gap:.5rem}
+.breadcrumb a{color:var(--accent);cursor:pointer}.breadcrumb a:hover{text-decoration:underline}
+.breadcrumb span{color:var(--border-l)}
+
+/* BENEFITS LIST */
+.benefits-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--sp-md)}
+.benefit-item{display:flex;align-items:flex-start;gap:var(--sp-sm);padding:var(--sp-md);background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);transition:all var(--dur) var(--ease)}
+.benefit-item:hover{border-color:var(--border-l);background:var(--surface-el)}
+.benefit-item__icon{width:32px;height:32px;border-radius:50%;background:rgba(52,211,153,.1);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.benefit-item__icon svg{width:16px;height:16px;color:var(--success)}
+.benefit-item strong{display:block;font-family:var(--fd);color:var(--tp);margin-bottom:2px}
+.benefit-item span{font-size:var(--fs-sm);color:var(--tm)}
+
+/* SPECS TABLE */
+.specs-table{width:100%;border-collapse:collapse;margin:var(--sp-lg) 0}
+.specs-table th,.specs-table td{padding:var(--sp-sm) var(--sp-md);text-align:left;border-bottom:1px solid var(--border);font-size:var(--fs-sm)}
+.specs-table th{font-family:var(--fd);font-weight:600;color:var(--tp);background:var(--surface);width:40%}
+.specs-table td{color:var(--ts)}
+
+/* LANDING */
+.page-landing .section-nav{background:rgba(11,14,26,.95);backdrop-filter:blur(20px)}
+.page-landing .c-nav__links,.page-landing .c-nav__actions .c-button--ghost,.page-landing .c-nav__actions .c-button--secondary{display:none}
+.c-landing-form{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);padding:var(--sp-xl);max-width:480px}
+.c-landing-form h3{font-size:var(--fs-h3);margin-bottom:var(--sp-md);text-align:center}
+.c-landing__footer{text-align:center;padding:var(--sp-md) 0;border-top:1px solid var(--border)}
+.c-landing__footer p{font-size:var(--fs-xs);color:var(--tm)}
+
+/* SUCCESS STATE */
+.form-success{text-align:center;padding:var(--sp-xl)}
+.form-success__icon{width:64px;height:64px;border-radius:50%;background:rgba(52,211,153,.1);display:flex;align-items:center;justify-content:center;margin:0 auto var(--sp-md)}
+.form-success__icon svg{width:32px;height:32px;color:var(--success)}
+.form-success h3{margin-bottom:var(--sp-xs)}
+.form-success p{color:var(--tm)}
+
+/* MAP PLACEHOLDER */
+.c-map-placeholder{width:100%;height:200px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);display:flex;align-items:center;justify-content:center;color:var(--tm);font-size:var(--fs-sm)}
+
+/* PAGE TRANSITION */
+#app{opacity:1;transition:opacity .15s var(--ease)}
+#app.is-transitioning{opacity:0}
+
+/* CAREERS CTA */
+.careers-cta{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);padding:var(--sp-xl);text-align:center;transition:all var(--dur) var(--ease);cursor:pointer}
+.careers-cta:hover{border-color:var(--accent);box-shadow:0 0 40px var(--accent-glow)}
+.careers-cta h3{font-size:var(--fs-h3);margin-bottom:var(--sp-xs)}
+.careers-cta p{color:var(--tm);margin-bottom:var(--sp-md)}
+
+/* RESOURCE CARDS */
+.c-resource-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:var(--sp-lg);transition:all var(--dur) var(--ease)}
+.c-resource-card:hover{border-color:var(--border-l);transform:translateY(-2px)}
+.c-resource-card__tag{font-size:var(--fs-xs);font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-bottom:var(--sp-sm)}
+.c-resource-card h3{font-size:var(--fs-h4);margin-bottom:var(--sp-xs)}
+.c-resource-card p{font-size:var(--fs-sm);color:var(--tm)}
+
+/* FILTER TABS */
+.c-filter-tabs{display:flex;gap:.5rem;margin-bottom:var(--sp-xl);flex-wrap:wrap}
+.c-filter-tab{font-family:var(--fd);font-size:var(--fs-sm);font-weight:500;padding:.5rem 1.25rem;border-radius:var(--r-full);border:1px solid var(--border);background:transparent;color:var(--tm);cursor:pointer;transition:all .2s var(--ease)}
+.c-filter-tab:hover{border-color:var(--border-l);color:var(--tp)}
+.c-filter-tab.is-active{background:var(--accent);border-color:var(--accent);color:var(--white)}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+.c-hero__grid{grid-template-columns:1fr;gap:var(--sp-xl);text-align:center}
+.c-hero__content{max-width:100%}.c-hero__subtext{max-width:100%;margin-left:auto;margin-right:auto}
+.c-hero__actions{justify-content:center}.c-hero__visual{max-width:500px;margin:0 auto}
+.c-hero__float--verified{right:0}.c-hero__float--accuracy{left:0}
+.c-features__grid,.grid-3{grid-template-columns:repeat(2,1fr)}
+.c-how__steps{grid-template-columns:1fr;gap:var(--sp-xl);max-width:400px;margin:0 auto}
+.c-how__steps::before{display:none}
+.c-highlight__grid,.grid-2{grid-template-columns:1fr;gap:var(--sp-xl)}
+.c-highlight__visual{order:-1}
+.c-testimonials__grid{grid-template-columns:1fr 1fr}
+.c-stats__grid{grid-template-columns:repeat(2,1fr)}
+.c-footer__grid{grid-template-columns:1fr 1fr;gap:var(--sp-lg)}
+.c-footer__brand{grid-column:1/-1;max-width:100%}
+.grid-4{grid-template-columns:repeat(2,1fr)}
+.c-pricing-grid{grid-template-columns:1fr;max-width:420px;margin:0 auto}
+.benefits-grid{grid-template-columns:1fr}
+.c-contact__grid{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+.c-nav__links{display:none}.c-nav__actions .c-button--secondary{display:none}
+.c-nav__hamburger{display:flex}
+.section-hero{min-height:auto;padding-top:8rem;padding-bottom:var(--sp-xl)}
+.c-hero__actions{flex-direction:column;width:100%}.c-hero__actions .c-button{width:100%}
+.c-hero__float{display:none}
+.c-features__grid,.c-testimonials__grid,.grid-3,.grid-4{grid-template-columns:1fr}
+.c-stats__grid{grid-template-columns:1fr 1fr}
+.c-logos__grid{gap:var(--sp-md)}.c-logos__item{width:90px;height:28px}
+.c-footer__grid{grid-template-columns:1fr}
+.c-footer__bottom{flex-direction:column;gap:var(--sp-sm);text-align:center}
+.c-footer__legal{flex-wrap:wrap;justify-content:center}
+.c-cta-block{padding:var(--sp-xl) var(--sp-md)}
+.c-cta-block__actions{flex-direction:column}.c-cta-block__actions .c-button{width:100%}
+.c-form__row{grid-template-columns:1fr}
+.post-hero__meta{flex-direction:column;gap:.5rem}
+.c-filter-tabs{justify-content:center}
+.benefits-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="section-nav" id="mainNav">
+<div class="c-nav__inner">
+  <a class="c-nav__logo" onclick="navigate('/')">
+    <div class="c-nav__logo-mark"></div>
+    NoahFace
+  </a>
+  <div class="c-nav__links" id="navLinks">
+    <button class="c-nav__link" data-nav="product" onclick="navigate('/product')">Product</button>
+    <button class="c-nav__link" data-nav="solutions" onclick="navigate('/solutions')">Solutions</button>
+    <button class="c-nav__link" data-nav="pricing" onclick="navigate('/pricing')">Pricing</button>
+    <button class="c-nav__link" data-nav="resources" onclick="navigate('/resources')">Resources</button>
+    <button class="c-nav__link" data-nav="about" onclick="navigate('/about')">Company</button>
+    <button class="c-nav__link" data-nav="contact" onclick="navigate('/contact')">Contact</button>
+  </div>
+  <div class="c-nav__actions">
+    <button class="c-button c-button--ghost" onclick="navigate('/demo')">Login</button>
+    <a class="c-button c-button--primary" onclick="navigate('/demo')">Book a Demo</a>
+    <button class="c-nav__hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</div>
+<div class="c-nav__mobile-overlay" id="mobileOverlay">
+  <button class="c-nav__link" onclick="navigate('/product');closeMobile()">Product</button>
+  <button class="c-nav__link" onclick="navigate('/solutions');closeMobile()">Solutions</button>
+  <button class="c-nav__link" onclick="navigate('/pricing');closeMobile()">Pricing</button>
+  <button class="c-nav__link" onclick="navigate('/resources');closeMobile()">Resources</button>
+  <button class="c-nav__link" onclick="navigate('/about');closeMobile()">Company</button>
+  <button class="c-nav__link" onclick="navigate('/contact');closeMobile()">Contact</button>
+  <div style="margin-top:1.5rem;display:flex;flex-direction:column;gap:.75rem">
+    <a class="c-button c-button--secondary" style="width:200px;justify-content:center" onclick="navigate('/demo');closeMobile()">Login</a>
+    <a class="c-button c-button--primary" style="width:200px;justify-content:center" onclick="navigate('/demo');closeMobile()">Book a Demo</a>
+  </div>
+</div>
+</nav>
+
+<!-- APP ROOT -->
+<main id="app"></main>
+
+<!-- FOOTER (hidden on landing pages) -->
+<footer class="section-footer padding-section--large" id="mainFooter">
+<div class="container">
+  <div class="c-footer__grid">
+    <div class="c-footer__brand">
+      <div class="c-footer__logo"><div class="c-footer__logo-mark"></div>NoahFace</div>
+      <p class="c-footer__desc">Enterprise-grade facial recognition and identity verification. Fast, accurate, and built for organisations that can't afford to get it wrong.</p>
+      <div class="c-footer__social">
+        <a href="#" aria-label="LinkedIn" onclick="event.preventDefault()"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.064 2.064 0 1 1 0-4.128 2.064 2.064 0 0 1 0 4.128zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+        <a href="#" aria-label="Twitter" onclick="event.preventDefault()"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        <a href="#" aria-label="YouTube" onclick="event.preventDefault()"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+      </div>
+    </div>
+    <div class="c-footer__column">
+      <h4>Product</h4>
+      <ul>
+        <li><a onclick="navigate('/product/liveness-detection')">Liveness Detection</a></li>
+        <li><a onclick="navigate('/product/face-search')">1:N Face Search</a></li>
+        <li><a onclick="navigate('/product/age-estimation')">Age Estimation</a></li>
+        <li><a onclick="navigate('/product')">All Features</a></li>
+        <li><a onclick="navigate('/pricing')">Pricing</a></li>
+      </ul>
+    </div>
+    <div class="c-footer__column">
+      <h4>Resources</h4>
+      <ul>
+        <li><a onclick="navigate('/blog')">Blog</a></li>
+        <li><a onclick="navigate('/resources')">Documentation</a></li>
+        <li><a onclick="navigate('/resources')">Case Studies</a></li>
+        <li><a onclick="navigate('/resources')">Webinars</a></li>
+        <li><a onclick="navigate('/resources')">Security Whitepaper</a></li>
+      </ul>
+    </div>
+    <div class="c-footer__column">
+      <h4>Company</h4>
+      <ul>
+        <li><a onclick="navigate('/about')">About Us</a></li>
+        <li><a onclick="navigate('/about')">Careers</a></li>
+        <li><a onclick="navigate('/contact')">Contact</a></li>
+        <li><a onclick="navigate('/about')">Partners</a></li>
+        <li><a onclick="navigate('/about')">Press Kit</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="c-footer__bottom">
+    <p class="c-footer__copyright">&copy; 2024 NoahFace Pty Ltd. All rights reserved. 100 Tech Blvd, Sydney NSW 2000, Australia.</p>
+    <div class="c-footer__legal">
+      <a onclick="navigate('/contact')">Privacy Policy</a>
+      <a onclick="navigate('/contact')">Terms of Service</a>
+      <a onclick="navigate('/contact')">Cookie Policy</a>
+    </div>
+  </div>
+</div>
+</footer>
+
+<script>
+// ============================================================
+// SVG ICONS LIBRARY
+// ============================================================
+const icons = {
+  arrow: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>',
+  check: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 8 7 11 12 5"/></svg>',
+  plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',
+  bolt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+  shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+  target: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg>',
+  scan: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7V2h5M17 2h5v5M22 17v5h-5M7 22H2v-5"/><circle cx="12" cy="12" r="3"/></svg>',
+  search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
+  users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+  globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
+  clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+  mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>',
+  phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
+  mapPin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+  star: '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l2.2 4.5 5 .7-3.6 3.5.9 5L8 12.4 3.5 14.7l.9-5L.8 6.2l5-.7z"/></svg>',
+  heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
+  code: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
+  building: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22V12h6v10M9 6h.01M15 6h.01M9 10h.01M15 10h.01"/></svg>',
+  book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+  award: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>',
+  fileText: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>',
+  layers: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
+  play: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>',
+};
+
+// ============================================================
+// ROUTER
+// ============================================================
+let currentRoute = '/';
+
+function navigate(path) {
+  const app = document.getElementById('app');
+  app.classList.add('is-transitioning');
+  setTimeout(() => {
+    currentRoute = path;
+    window.location.hash = path;
+    renderPage();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    updateNavState();
+    app.classList.remove('is-transitioning');
+  }, 150);
+}
+
+function updateNavState() {
+  document.querySelectorAll('.c-nav__link[data-nav]').forEach(el => {
+    el.classList.remove('is-current');
+    const nav = el.dataset.nav;
+    if (currentRoute === '/' + nav || currentRoute.startsWith('/' + nav + '/')) {
+      el.classList.add('is-current');
+    }
+  });
+}
+
+// ============================================================
+// PAGE TEMPLATES
+// ============================================================
+
+function pageHome() {
+  return `
+<section class="section-hero">
+<div class="container container--wide">
+  <div class="c-hero__grid">
+    <div class="c-hero__content">
+      <div class="c-badge c-hero__badge"><span style="width:8px;height:8px;border-radius:50%;background:currentColor;display:inline-block"></span> Now available: v4.2 with enhanced liveness detection</div>
+      <h1 class="c-hero__headline" style="margin-top:1rem">Verify Identity.<br><span>Instantly.</span></h1>
+      <p class="c-hero__subtext">NoahFace delivers fast, accurate facial recognition for enterprises that can't afford mistakes. Secure, compliant, and built for scale.</p>
+      <div class="c-hero__actions">
+        <a class="c-button c-button--primary c-button--large" onclick="navigate('/demo')">Book a Demo ${icons.arrow}</a>
+        <a class="c-button c-button--secondary c-button--large" onclick="navigate('/product')">See How It Works</a>
+      </div>
+    </div>
+    <div class="c-hero__visual">
+      <div class="c-hero__visual-placeholder">
+        <div class="c-face-scan">
+          <div class="c-face-scan__frame"></div>
+          <div class="c-face-scan__corner c-face-scan__corner--tl"></div>
+          <div class="c-face-scan__corner c-face-scan__corner--tr"></div>
+          <div class="c-face-scan__corner c-face-scan__corner--bl"></div>
+          <div class="c-face-scan__corner c-face-scan__corner--br"></div>
+          <div class="c-face-scan__line"></div>
+          <div class="c-face-scan__circle"></div>
+          <div class="c-face-scan__circle"></div>
+        </div>
+      </div>
+      <div class="c-hero__float c-hero__float--verified"><span class="c-hero__float-dot"></span>Identity Verified</div>
+      <div class="c-hero__float c-hero__float--accuracy"><span class="c-hero__float-dot c-hero__float-dot--blue"></span>99.9% Accuracy</div>
+      <div class="c-hero__float c-hero__float--speed"><span class="c-hero__float-dot c-hero__float-dot--yellow"></span>&lt;200ms Response</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="section-logos padding-section--small">
+<div class="container container--wide">
+  <p class="c-logos__label">Trusted by industry leaders worldwide</p>
+  <div class="c-logos__grid">
+    ${Array(6).fill('').map(() => `<div class="c-logos__item"><svg viewBox="0 0 80 20" fill="none"><rect width="80" height="20" rx="3" fill="#2A3055"/><text x="40" y="13" text-anchor="middle" fill="#6B7394" font-size="8" font-family="sans-serif">LOGO</text></svg></div>`).join('')}
+  </div>
+</div>
+</section>
+
+<section class="padding-section--large" id="product">
+<div class="container">
+  <div class="c-features__header">
+    <span class="c-badge">Core Capabilities</span>
+    <h2>Built for enterprise-grade identity verification</h2>
+    <p>Every millisecond matters. Every match must be certain. NoahFace delivers both.</p>
+  </div>
+  <div class="c-features__grid">
+    <div class="c-card c-card--link" onclick="navigate('/product/liveness-detection')">
+      <div class="c-card__icon">${icons.bolt}</div>
+      <h3 class="c-card__title">Lightning Speed</h3>
+      <p class="c-card__text">Sub-200ms verification times with edge-optimised processing. No waiting, no friction — just instant results at scale.</p>
+    </div>
+    <div class="c-card c-card--link" onclick="navigate('/product/face-search')">
+      <div class="c-card__icon">${icons.target}</div>
+      <h3 class="c-card__title">Unmatched Accuracy</h3>
+      <p class="c-card__text">99.97% accuracy rate across diverse demographics. Tested against NIST FRVT benchmarks and certified for enterprise use.</p>
+    </div>
+    <div class="c-card c-card--link" onclick="navigate('/product/age-estimation')">
+      <div class="c-card__icon">${icons.shield}</div>
+      <h3 class="c-card__title">Enterprise Security</h3>
+      <p class="c-card__text">SOC 2 Type II certified. End-to-end encryption. On-premise deployment options for the most stringent compliance requirements.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="section-how padding-section--large">
+<div class="container">
+  <div class="c-how__header">
+    <span class="c-badge">How It Works</span>
+    <h2>Three steps to verified identity</h2>
+  </div>
+  <div class="c-how__steps">
+    <div class="c-step"><div class="c-step__number">1</div><h3 class="c-step__title">Capture</h3><p class="c-step__text">User presents their face via camera or uploaded image. Our SDK handles any device, any condition.</p></div>
+    <div class="c-step"><div class="c-step__number">2</div><h3 class="c-step__title">Analyze</h3><p class="c-step__text">AI-powered liveness detection confirms the person is real. Features are mapped and encrypted in real time.</p></div>
+    <div class="c-step"><div class="c-step__number">3</div><h3 class="c-step__title">Verify</h3><p class="c-step__text">Match against your database or government ID. Instant result delivered to your application via API callback.</p></div>
+  </div>
+</div>
+</section>
+
+<section class="padding-section--large">
+<div class="container">
+  <div class="c-highlight__grid">
+    <div class="c-highlight__visual">
+      <div class="c-highlight__screen">
+        <div class="c-highlight__screen-bar"><span class="c-highlight__screen-dot"></span><span class="c-highlight__screen-dot"></span><span class="c-highlight__screen-dot"></span></div>
+        <div class="c-highlight__screen-content">
+          <div class="c-highlight__screen-row"><span class="c-highlight__screen-status c-highlight__screen-status--green"></span><span style="color:var(--ts)">Verification #48291 — Match confirmed</span><span style="margin-left:auto;color:var(--success);font-size:.7rem">VERIFIED</span></div>
+          <div class="c-highlight__screen-row"><span class="c-highlight__screen-status c-highlight__screen-status--blue"></span><span style="color:var(--ts)">Liveness check — Passed (score: 0.98)</span><span style="margin-left:auto;color:var(--accent);font-size:.7rem">PASSED</span></div>
+          <div class="c-highlight__screen-row"><span class="c-highlight__screen-status c-highlight__screen-status--green"></span><span style="color:var(--ts)">ID document scan — Valid passport</span><span style="margin-left:auto;color:var(--success);font-size:.7rem">VALID</span></div>
+          <div class="c-highlight__screen-row"><span class="c-highlight__screen-status c-highlight__screen-status--yellow"></span><span style="color:var(--ts)">Age estimation — 34 years (range: 32-36)</span><span style="margin-left:auto;color:var(--warning);font-size:.7rem">ESTIMATED</span></div>
+          <div class="c-highlight__screen-row" style="background:rgba(52,211,153,.05);border:1px solid rgba(52,211,153,.15)"><span class="c-highlight__screen-status c-highlight__screen-status--green"></span><span style="color:var(--tp);font-weight:500">Overall Result: VERIFIED</span><span style="margin-left:auto;color:var(--success);font-size:.7rem;font-weight:600">187ms</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="c-highlight__content">
+      <span class="c-badge">Platform Overview</span>
+      <h2 style="margin-top:1rem">A complete identity verification pipeline</h2>
+      <p>From capture to confirmation, NoahFace handles every step with precision. Our modular API lets you build exactly the verification flow your product needs.</p>
+      <div class="c-highlight__list">
+        ${['Real-time liveness detection — Anti-spoofing with 3D depth analysis and challenge-response protocols','1:N face search at scale — Identify from databases of millions in under 200ms','Document verification — OCR + facial match against government-issued ID documents','Flexible deployment — Cloud, on-premise, or hybrid with full data sovereignty'].map(item => {
+          const [title, desc] = item.split(' — ');
+          return `<div class="c-highlight__list-item"><div class="c-highlight__list-icon">${icons.check}</div><div class="c-highlight__list-text"><strong>${title}</strong><span>${desc}</span></div></div>`;
+        }).join('')}
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="section-testimonials padding-section--large">
+<div class="container">
+  <div class="c-testimonials__header"><span class="c-badge">What Our Clients Say</span><h2 style="margin-top:1rem">Trusted by teams that demand precision</h2></div>
+  <div class="c-testimonials__grid">
+    ${[
+      {initials:'MR',name:'Michael Rodriguez',role:'Head of Compliance, Meridian Bank',quote:'"NoahFace reduced our KYC onboarding time by 82% while improving verification accuracy. It\'s transformed how we handle identity at scale."'},
+      {initials:'AT',name:'Aisha Tanaka',role:'CTO, HealthBridge Systems',quote:'"We evaluated six vendors. NoahFace was the only one that met our accuracy requirements across all demographics, and the API integration took less than a week."'},
+      {initials:'DK',name:'David Kowalski',role:'Director of Security, GovAccess',quote:'"The on-premise deployment option was critical for us. NoahFace gave us full data sovereignty without sacrificing performance or accuracy."'}
+    ].map(t => `
+      <div class="c-testimonial">
+        <div class="c-testimonial__stars">${icons.star}${icons.star}${icons.star}${icons.star}${icons.star}</div>
+        <p class="c-testimonial__quote">${t.quote}</p>
+        <div class="c-testimonial__author">
+          <div class="c-testimonial__avatar">${t.initials}</div>
+          <div><div class="c-testimonial__name">${t.name}</div><div class="c-testimonial__role">${t.role}</div></div>
+        </div>
+      </div>
+    `).join('')}
+  </div>
+</div>
+</section>
+
+<section class="section-stats padding-section--large">
+<div class="container">
+  <div class="c-stats__grid">
+    <div class="c-stat"><div class="c-stat__number">10M+</div><div class="c-stat__label">Verifications per day</div></div>
+    <div class="c-stat"><div class="c-stat__number">99.9%</div><div class="c-stat__label">Accuracy rate</div></div>
+    <div class="c-stat"><div class="c-stat__number">50+</div><div class="c-stat__label">Countries served</div></div>
+    <div class="c-stat"><div class="c-stat__number">SOC 2</div><div class="c-stat__label">Type II certified</div></div>
+  </div>
+</div>
+</section>
+
+<section class="padding-section--large">
+<div class="container">
+  <div class="c-cta-block c-cta-block--dark">
+    <div class="c-cta-block__content">
+      <h2>Ready to see NoahFace in action?</h2>
+      <p>Join hundreds of enterprises verifying millions of identities with confidence. Book a personalised demo today.</p>
+      <div class="c-cta-block__actions">
+        <a class="c-button c-button--primary c-button--large" onclick="navigate('/demo')">Book a Demo ${icons.arrow}</a>
+        <a class="c-button c-button--secondary c-button--large" onclick="navigate('/pricing')">See Pricing</a>
+      </div>
+    </div>
+  </div>
+</div>
+</section>`;
+}
+
+// ============================================================
+// SOLUTIONS PAGES
+// ============================================================
+const solutions = [
+  { slug:'financial-services', name:'Financial Services', industry:'Banking & Finance', headline:'KYC Compliance, Automated',
+    subtext:'Meet regulatory requirements while reducing onboarding friction. NoahFace verifies customer identity in seconds, not days.',
+    challenge:'Financial institutions face mounting pressure to comply with KYC/AML regulations while delivering seamless customer experiences. Manual verification processes are slow, error-prone, and expensive — costing banks an average of $60M per year in compliance operations. Legacy systems create bottlenecks that frustrate customers and expose institutions to regulatory risk.',
+    help:'NoahFace automates the entire KYC verification pipeline. Customers simply take a selfie, and our AI verifies their identity against government-issued documents in real time. Liveness detection prevents spoofing, while our 1:N search capability flags duplicate accounts and known bad actors.',
+    benefits:['82% faster customer onboarding','Reduce compliance costs by up to 60%','Full audit trail for regulatory review','Anti-spoofing with 3D liveness detection','GDPR and SOC 2 compliant','Real-time watchlist screening']
+  },
+  { slug:'healthcare', name:'Healthcare', industry:'Healthcare', headline:'Right Patient, Every Time',
+    subtext:'Eliminate patient misidentification and protect sensitive health data with biometric verification at every touchpoint.',
+    challenge:'Patient misidentification causes 8% of all hospital errors and costs the US healthcare system over $6.7 billion annually. Traditional wristbands and manual ID checks are insufficient for modern healthcare environments where speed and accuracy directly impact patient outcomes.',
+    help:'NoahFace provides touchless, hygienic patient identification at check-in, pharmacy, and point of care. Our facial recognition integrates with existing EHR systems to pull up the correct patient record instantly, reducing errors and wait times while maintaining strict HIPAA compliance.',
+    benefits:['Eliminate patient misidentification','Touchless verification for hygiene compliance','HIPAA-ready with on-premise deployment','Integrates with major EHR systems','Reduce check-in time by 70%','Secure audit logging for every access']
+  },
+  { slug:'government', name:'Government', industry:'Government & Public Sector', headline:'Secure Borders. Streamlined Access.',
+    subtext:'Process travellers and personnel faster while maintaining the highest security standards. Built for government-grade requirements.',
+    challenge:'Government agencies must balance national security with efficient processing of millions of travellers and personnel. Legacy systems create bottlenecks, and manual document checks cannot scale to meet modern demands while maintaining accuracy.',
+    help:'NoahFace delivers sub-200ms facial matching against watchlists and databases of millions. Our on-premise deployment ensures full data sovereignty, while our modular architecture integrates with existing border management and access control systems.',
+    benefits:['Match against databases of 50M+ records in <200ms','Full on-premise deployment with air-gap support','NIST FRVT tested and certified','Multi-modal: face + document + fingerprint','24/7 mission-critical support','Tamper-proof audit logging']
+  }
+];
+
+function pageSolutions() {
+  return `
+<section class="page-hero">
+<div class="container">
+  <span class="c-badge">Solutions</span>
+  <h1>Identity verification for every industry</h1>
+  <p>Explore how NoahFace solves identity challenges across financial services, healthcare, government, and more.</p>
+</div>
+</section>
+<section class="padding-section--large">
+<div class="container">
+  <div class="grid-3">
+    ${solutions.map(s => `
+      <div class="c-card c-card--link" onclick="navigate('/solutions/${s.slug}')">
+        <div class="c-card__icon">${s.slug==='financial-services'?icons.building:s.slug==='healthcare'?icons.heart:icons.globe}</div>
+        <h3 class="c-card__title">${s.name}</h3>
+        <p class="c-card__text">${s.subtext.substring(0,100)}...</p>
+        <span style="display:inline-flex;align-items:center;gap:.3rem;color:var(--accent);font-size:var(--fs-sm);font-weight:500;margin-top:var(--sp-sm)">Learn more ${icons.arrow}</span>
+      </div>
+    `).join('')}
+  </div>
+</div>
+</section>
+<section class="padding-section--large"><div class="container"><div class="c-cta-block c-cta-block--dark"><div class="c-cta-block__content"><h2>Don't see your industry?</h2><p>NoahFace is flexible enough for any use case. Let's discuss your specific requirements.</p><div class="c-cta-block__actions"><a class="c-button c-button--primary c-button--large" onclick="navigate('/contact')">Contact Sales ${icons.arrow}</a></div></div></div></div></section>`;
+}
+
+function pageSolutionDetail(slug) {
+  const s = solutions.find(x => x.slug === slug);
+  if (!s) return pageNotFound();
+  return `
+<section class="detail-hero">
+<div class="container">
+  <div class="breadcrumb"><a onclick="navigate('/solutions')">Solutions</a> <span>/</span> ${s.name}</div>
+  <span class="c-badge">${s.industry}</span>
+  <h1 style="margin-top:1rem">${s.headline}</h1>
+  <p style="margin-top:var(--sp-sm)">${s.subtext}</p>
+</div>
+</section>
+<section class="padding-section">
+<div class="container">
+  <div class="grid-2">
+    <div class="text-block"><h2>The Challenge</h2><p>${s.challenge}</p></div>
+    <div class="text-block"><h2>How NoahFace Helps</h2><p>${s.help}</p></div>
+  </div>
+</div>
+</section>
+<section class="padding-section" style="background:var(--bg-alt)">
+<div class="container">
+  <h2 style="margin-bottom:var(--sp-xl)">Key Benefits</h2>
+  <div class="benefits-grid">
+    ${s.benefits.map(b => `<div class="benefit-item"><div class="benefit-item__icon">${icons.check}</div><div><strong>${b}</strong></div></div>`).join('')}
+  </div>
+</div>
+</section>
+<section class="padding-section--large"><div class="container"><div class="c-cta-block c-cta-block--dark"><div class="c-cta-block__content"><h2>Ready to get started with ${s.name}?</h2><p>See how NoahFace can transform identity verification for your organisation.</p><div class="c-cta-block__actions"><a class="c-button c-button--primary c-button--large" onclick="navigate('/demo')">Book a Demo ${icons.arrow}</a><a class="c-button c-button--secondary c-button--large" onclick="navigate('/contact')">Contact Sales</a></div></div></div></div></section>`;
+}
+
+// ============================================================
+// FEATURES / PRODUCT PAGES
+// ============================================================
+const features = [
+  { slug:'liveness-detection', name:'Liveness Detection', tagline:'Confirm the person is real, not a photo or deepfake',
+    overview:'NoahFace Liveness Detection uses advanced 3D depth analysis, infrared mapping, and challenge-response protocols to confirm that a real, live person is present during verification. Our technology defeats printed photos, video replays, 3D masks, and AI-generated deepfakes.',
+    steps:['User activates camera via SDK','System performs passive depth analysis','Optional: Active challenge (blink, turn head)','AI evaluates 47+ anti-spoofing signals','Liveness score returned (0.0–1.0 threshold)'],
+    benefits:[{t:'Defeats all known spoofing vectors',d:'Including printed photos, video replay, 3D masks, and deepfakes'},{t:'Passive mode requires no user action',d:'Seamless experience without explicit challenges'},{t:'Works in any lighting condition',d:'Infrared and visible light analysis combined'},{t:'NIST Level 2 certified',d:'Meets the highest international anti-spoofing standards'},{t:'Processing in <100ms',d:'Real-time results with no perceptible delay'},{t:'SDK for all platforms',d:'iOS, Android, Web, and server-side implementations'}],
+    specs:[['Accuracy','99.87% (FAR: 0.01%, FRR: 0.13%)'],['Processing Time','80ms average'],['Attack Coverage','Printed photos, digital screens, video replay, 3D masks, deepfakes'],['Standards','ISO 30107-3, NIST PAD Level 2'],['Output','Liveness score (0.0–1.0), confidence level, attack type (if detected)']]
+  },
+  { slug:'face-search', name:'1:N Face Search', tagline:'Identify anyone from a database of millions',
+    overview:'NoahFace 1:N Search enables real-time identification by matching a single facial capture against an entire database. Powered by our proprietary vector embedding engine, it delivers results in under 200ms even with databases exceeding 50 million records.',
+    steps:['Capture facial image via camera or API','Extract 512-dimensional face embedding','Search against indexed database using ANN algorithm','Return top matches with confidence scores','Application logic handles match threshold decisions'],
+    benefits:[{t:'Sub-200ms search across 50M+ records',d:'Enterprise-grade performance at any scale'},{t:'Scalable to billions with horizontal sharding',d:'Distributed architecture grows with your needs'},{t:'Real-time indexing of new enrolments',d:'New faces searchable within seconds of upload'},{t:'Configurable match thresholds',d:'Tune precision/recall to your use case'},{t:'Full API with webhook support',d:'RESTful API with real-time event notifications'},{t:'GDPR-compliant data handling',d:'Right to deletion, data minimisation, encryption at rest'}],
+    specs:[['Database Capacity','50M+ records per node'],['Search Latency','<200ms (p99)'],['Embedding Size','512 dimensions'],['Index Type','HNSW with product quantization'],['Throughput','1,000+ searches/second per node'],['Scaling','Horizontal sharding across nodes']]
+  },
+  { slug:'age-estimation', name:'Age Estimation', tagline:'Estimate age from a single image — no ID required',
+    overview:'NoahFace Age Estimation provides instant age range predictions from a facial image, enabling age-gated content, services, and compliance without requiring identity documents. Ideal for retail, gaming, and hospitality industries.',
+    steps:['Capture facial image','AI model analyzes facial features','Age range estimated (e.g., 28–32)','Confidence score provided','Application enforces age-gate logic'],
+    benefits:[{t:'No ID document required',d:'Frictionless age verification for any context'},{t:'Estimates within ±2 year accuracy',d:'Precise enough for compliance, fast enough for real-time'},{t:'Works across all demographics',d:'Tested and balanced across ethnicity, gender, and skin tone'},{t:'Privacy-preserving',d:'No identity stored — only age estimate returned'},{t:'Ideal for age-restricted commerce',d:'Alcohol, tobacco, gaming, and content platforms'},{t:'Processing in <50ms',d:'Fastest in class for real-time age gating'}],
+    specs:[['Accuracy','±2 years (Mean Absolute Error)'],['Age Range','1–100 years'],['Processing Time','<50ms'],['Demographic Testing','Balanced across ethnicity, gender, skin tone'],['Output','Estimated age, age range (±), confidence score'],['Privacy','No biometric data stored, age estimate only']]
+  }
+];
+
+function pageProduct() {
+  return `
+<section class="page-hero">
+<div class="container">
+  <span class="c-badge">Product</span>
+  <h1>Everything you need for identity verification</h1>
+  <p>Explore our suite of AI-powered tools designed for enterprise-grade accuracy, speed, and security.</p>
+</div>
+</section>
+<section class="padding-section--large">
+<div class="container">
+  <div class="grid-3">
+    ${features.map(f => `
+      <div class="c-card c-card--link" onclick="navigate('/product/${f.slug}')">
+        <div class="c-card__icon">${f.slug==='liveness-detection'?icons.scan:f.slug==='face-search'?icons.search:icons.users}</div>
+        <h3 class="c-card__title">${f.name}</h3>
+        <p class="c-card__text">${f.tagline}</p>
+        <span style="display:inline-flex;align-items:center;gap:.3rem;color:var(--accent);font-size:var(--fs-sm);font-weight:500;margin-top:var(--sp-sm)">Explore feature ${icons.arrow}</span>
+      </div>
+    `).join('')}
+  </div>
+</div>
+</section>
+<section class="padding-section--large" style="background:var(--bg-alt)">
+<div class="container">
+  <div class="c-features__header"><span class="c-badge">Technical Specs</span><h2 style="margin-top:1rem">Built for performance</h2></div>
+  <div class="c-stats__grid">
+    <div class="c-stat"><div class="c-stat__number">&lt;200ms</div><div class="c-stat__label">Average response time</div></div>
+    <div class="c-stat"><div class="c-stat__number">99.97%</div><div class="c-stat__label">Matching accuracy</div></div>
+    <div class="c-stat"><div class="c-stat__number">50M+</div><div class="c-stat__label">Database capacity per node</div></div>
+    <div class="c-stat"><div class="c-stat__number">99.99%</div><div class="c-stat__label">Platform uptime SLA</div></div>
+  </div>
+</div>
+</section>
+<section class="padding-section--large"><div class="container"><div class="c-cta-block c-cta-block--dark"><div class="c-cta-block__content"><h2>See it in action</h2><p>Experience the full power of NoahFace with a personalised demo tailored to your use case.</p><div class="c-cta-block__actions"><a class="c-button c-button--primary c-button--large" onclick="navigate('/demo')">Book a Demo ${icons.arrow}</a><a class="c-button c-button--secondary c-button--large" onclick="navigate('/pricing')">View Pricing</a></div></div></div></div></section>`;
+}
+
+function pageFeatureDetail(slug) {
+  const f = features.find(x => x.slug === slug);
+  if (!f) return pageNotFound();
+  return `
+<section class="detail-hero">
+<div class="container">
+  <div class="breadcrumb"><a onclick="navigate('/product')">Product</a> <span>/</span> ${f.name}</div>
+  <h1>${f.name}</h1>
+  <p style="margin-top:var(--sp-sm)">${f.tagline}</p>
+</div>
+</section>
+<section class="padding-section">
+<div class="container container--narrow">
+  <div class="text-block"><h2>Overview</h2><p>${f.overview}</p></div>
+</div>
+</section>
+<section class="padding-section" style="background:var(--bg-alt)">
+<div class="container">
+  <h2 style="margin-bottom:var(--sp-xl)">How It Works</h2>
+  <div style="max-width:600px">
+    ${f.steps.map((s,i) => `
+      <div style="display:flex;align-items:flex-start;gap:var(--sp-md);margin-bottom:var(--sp-md)">
+        <div style="width:40px;height:40px;border-radius:50%;background:var(--accent);color:var(--white);display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-weight:700;flex-shrink:0">${i+1}</div>
+        <p style="padding-top:.5rem;color:var(--ts)">${s}</p>
+      </div>
+    `).join('')}
+  </div>
+</div>
+</section>
+<section class="padding-section">
+<div class="container">
+  <h2 style="margin-bottom:var(--sp-xl)">Key Benefits</h2>
+  <div class="benefits-grid">
+    ${f.benefits.map(b => `<div class="benefit-item"><div class="benefit-item__icon">${icons.check}</div><div><strong>${b.t}</strong><span>${b.d}</span></div></div>`).join('')}
+  </div>
+</div>
+</section>
+<section class="padding-section" style="background:var(--bg-alt)">
+<div class="container container--narrow">
+  <h2 style="margin-bottom:var(--sp-lg)">Technical Specifications</h2>
+  <table class="specs-table">
+    ${f.specs.map(([k,v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('')}
+  </table>
+</div>
+</section>
+<section class="padding-section--large"><div class="container"><div class="c-cta-block c-cta-block--dark"><div class="c-cta-block__content"><h2>Try ${f.name} today</h2><p>Get started with a sandbox environment and 1,000 free verifications.</p><div class="c-cta-block__actions"><a class="c-button c-button--primary c-button--large" onclick="navigate('/demo')">Start Free Trial ${icons.arrow}</a><a class="c-button c-button--secondary c-button--large" onclick="navigate('/contact')">Talk to Sales</a></div></div></div></div></section>`;
+}
+
+// ============================================================
+// BLOG
+// ============================================================
+const posts = [
+  { slug:'facial-recognition-kyc', title:'How Facial Recognition Is Transforming KYC in Banking', category:'Industry', date:'Nov 15, 2024', author:'Sarah Kim', authorRole:'CTO', initials:'SK', readTime:'8 min',
+    excerpt:'Banks are replacing manual KYC with AI-powered facial recognition. Here\'s what\'s driving the shift.',
+    content:`<p>Know Your Customer (KYC) compliance has long been one of the most resource-intensive processes in banking. Manual document verification, in-person identity checks, and paper-based workflows have created bottlenecks that frustrate customers and cost institutions billions.</p>
+    <h2>The $60M Problem</h2>
+    <p>Major banks spend an average of $60 million annually on KYC compliance. This includes staffing verification teams, managing document workflows, handling exceptions, and remediating errors. Despite this investment, the manual process remains slow — typically taking 3–5 days to onboard a new customer.</p>
+    <h2>Enter Facial Recognition</h2>
+    <p>AI-powered facial recognition is changing the equation entirely. By automating the identity verification step, banks can reduce onboarding time from days to minutes while simultaneously improving accuracy and reducing costs.</p>
+    <blockquote>The key advantage is not just speed — it's consistency. AI applies the same rigorous standard to every verification, eliminating the variability inherent in manual reviews.</blockquote>
+    <h3>How It Works in Practice</h3>
+    <p>A customer opens the bank's mobile app, takes a selfie, and photographs their government-issued ID. In under 30 seconds, NoahFace's AI verifies the selfie matches the ID photo, confirms the person is physically present (not a photograph or deepfake), and validates the document's authenticity.</p>
+    <h3>Results at Meridian Bank</h3>
+    <p>After implementing NoahFace, Meridian Bank reported an 82% reduction in onboarding time, a 94% decrease in manual verification exceptions, and annual compliance cost savings exceeding $12 million.</p>
+    <h2>The Compliance Advantage</h2>
+    <p>Automated verification creates a complete audit trail for every customer interaction. Regulators can review the verification data, confidence scores, and liveness check results — providing far more transparency than manual processes.</p>
+    <h2>Looking Ahead</h2>
+    <p>As regulatory requirements continue to tighten globally, the institutions that invest in automated identity verification today will have a significant competitive advantage. The question is no longer whether to adopt facial recognition for KYC, but how quickly you can deploy it.</p>`},
+  { slug:'noahface-v4-2', title:'What\'s New in NoahFace v4.2', category:'Product', date:'Dec 1, 2024', author:'James Oduya', authorRole:'CPO', initials:'JO', readTime:'5 min',
+    excerpt:'Enhanced liveness detection, 40% faster 1:N search, and new SDK features in the v4.2 release.',
+    content:`<p>We're excited to announce NoahFace v4.2 — our biggest release of the year. This update brings significant improvements to our core engine, new SDK capabilities, and enhanced developer tools.</p>
+    <h2>Enhanced Liveness Detection</h2>
+    <p>Our liveness detection engine has been rebuilt from the ground up with a new multi-modal architecture that combines visible light, infrared, and depth analysis. The result is a 23% improvement in spoof detection accuracy while reducing false rejection rates by 15%.</p>
+    <h3>What's New</h3>
+    <ul>
+      <li>Deepfake detection capability using temporal consistency analysis</li>
+      <li>Improved performance in low-light conditions</li>
+      <li>New "ultra-passive" mode that requires zero user interaction</li>
+      <li>Support for mask detection in healthcare environments</li>
+    </ul>
+    <h2>40% Faster 1:N Search</h2>
+    <p>Our face search engine now delivers results 40% faster than v4.1, with p99 latency under 150ms for databases of up to 50 million records. This is achieved through our new HNSW index implementation with product quantization.</p>
+    <h2>New SDK Features</h2>
+    <ul>
+      <li>Flutter SDK (beta) — full feature parity with iOS and Android SDKs</li>
+      <li>WebAssembly-powered browser SDK — no WebRTC dependency required</li>
+      <li>New configuration options for camera resolution, frame rate, and quality thresholds</li>
+      <li>Improved error handling and retry logic</li>
+    </ul>
+    <h2>Migration Guide</h2>
+    <p>Upgrading from v4.1 to v4.2 is a drop-in replacement for most use cases. The API is fully backward compatible, with new parameters being optional. See our migration documentation for step-by-step instructions.</p>
+    <h2>Deprecation Notices</h2>
+    <p>The legacy v3 API endpoints will be sunset on March 31, 2025. If you're still using v3 endpoints, please migrate to v4 at your earliest convenience. Our team is available to assist with migration planning.</p>`},
+  { slug:'liveness-detection-guide', title:'Understanding Liveness Detection: A Technical Deep Dive', category:'Security', date:'Oct 20, 2024', author:'Sarah Kim', authorRole:'CTO', initials:'SK', readTime:'12 min',
+    excerpt:'How liveness detection works, the attack vectors it defends against, and how to evaluate solutions.',
+    content:`<p>Liveness detection is the critical layer of defence in any facial recognition system. Without it, even the most accurate face matching algorithm is vulnerable to spoofing attacks. This guide explains how modern liveness detection works and what to look for when evaluating solutions.</p>
+    <h2>Why Liveness Detection Matters</h2>
+    <p>Facial recognition systems that lack liveness detection can be defeated with surprisingly simple attacks: holding up a printed photo, playing a video on a phone screen, or wearing a 3D-printed mask. Liveness detection ensures that the face being presented belongs to a real, live person physically present at the point of verification.</p>
+    <h2>Types of Liveness Detection</h2>
+    <h3>Active Liveness</h3>
+    <p>Active liveness requires the user to perform a specific action — blinking, turning their head, smiling, or reading a random phrase. While effective, this approach adds friction to the user experience and can be challenging for users with disabilities.</p>
+    <h3>Passive Liveness</h3>
+    <p>Passive liveness works entirely in the background, analyzing the image or video stream without requiring any user action. This is the preferred approach for modern systems as it provides a seamless user experience while maintaining high security.</p>
+    <h3>Multi-Modal Liveness</h3>
+    <p>The most robust solutions combine multiple analysis methods: visible light texture analysis, infrared imaging, depth mapping, and temporal consistency checking across video frames. NoahFace uses all four modalities simultaneously.</p>
+    <h2>Attack Taxonomy</h2>
+    <p>Understanding the attack vectors is essential for evaluating liveness detection solutions:</p>
+    <ul>
+      <li><strong>Print attacks:</strong> Holding up a printed photograph of the target person</li>
+      <li><strong>Digital display attacks:</strong> Presenting a photo or video on a phone or tablet screen</li>
+      <li><strong>Video replay attacks:</strong> Playing a pre-recorded video of the target person</li>
+      <li><strong>3D mask attacks:</strong> Wearing a realistic silicone or 3D-printed mask</li>
+      <li><strong>Deepfake attacks:</strong> Using AI-generated video to impersonate a target</li>
+    </ul>
+    <h2>Evaluation Criteria</h2>
+    <p>When evaluating liveness detection solutions, consider: accuracy rates (both false acceptance and false rejection), processing speed, supported attack types, user experience impact, platform support, and compliance with NIST and ISO standards.</p>
+    <blockquote>The best liveness detection is invisible to legitimate users while being impenetrable to attackers. That's the standard we hold ourselves to at NoahFace.</blockquote>
+    <h2>NoahFace's Approach</h2>
+    <p>NoahFace combines passive multi-modal analysis with optional active challenges for high-security use cases. Our engine processes 47 anti-spoofing signals in under 100ms, achieving 99.87% accuracy with a false acceptance rate of just 0.01%.</p>`}
+];
+
+function pageBlog() {
+  return `
+<section class="page-hero">
+<div class="container">
+  <span class="c-badge">Blog & Insights</span>
+  <h1>Insights for the identity-first enterprise</h1>
+  <p>Product updates, industry analysis, and technical deep dives from the NoahFace team.</p>
+</div>
+</section>
+<section class="padding-section--large">
+<div class="container">
+  <div class="c-filter-tabs" id="blogFilters">
+    <button class="c-filter-tab is-active" onclick="filterBlog('all')">All</button>
+    <button class="c-filter-tab" onclick="filterBlog('Product')">Product</button>
+    <button class="c-filter-tab" onclick="filterBlog('Industry')">Industry</button>
+    <button class="c-filter-tab" onclick="filterBlog('Security')">Security</button>
+  </div>
+  <div class="grid-3" id="blogGrid">
+    ${posts.map(p => `
+      <div class="c-blog-card" data-category="${p.category}" onclick="navigate('/blog/${p.slug}')">
+        <div class="c-blog-card__image"><div class="c-blog-card__image-inner"><span style="font-family:var(--fd);font-weight:600;color:var(--tm)">${p.category}</span></div></div>
+        <div class="c-blog-card__body">
+          <div class="c-blog-card__meta"><span class="c-blog-card__category">${p.category}</span><span class="c-blog-card__date">${p.date}</span></div>
+          <h3 class="c-blog-card__title">${p.title}</h3>
+          <p class="c-blog-card__excerpt">${p.excerpt}</p>
+          <span class="c-blog-card__read-more">Read article ${icons.arrow}</span>
+        </div>
+      </div>
+    `).join('')}
+  </div>
+</div>
+</section>`;
+}
+
+function filterBlog(cat) {
+  document.querySelectorAll('.c-filter-tab').forEach(t => t.classList.remove('is-active'));
+  event.target.classList.add('is-active');
+  document.querySelectorAll('.c-blog-card').forEach(card => {
+    card.style.display = (cat === 'all' || card.dataset.category === cat) ? '' : 'none';
+  });
+}
+
+function pageBlogPost(slug) {
+  const p = posts.find(x => x.slug === slug);
+  if (!p) return pageNotFound();
+  const related = posts.filter(x => x.slug !== slug).slice(0, 2);
+  return `
+<section class="post-hero">
+<div class="container container--narrow">
+  <div class="post-hero__meta">
+    <span class="c-badge">${p.category}</span>
+    <span style="color:var(--tm);font-size:var(--fs-sm)">${p.date} &middot; ${p.readTime} read</span>
+  </div>
+  <h1>${p.title}</h1>
+  <div class="post-hero__author" style="margin-top:var(--sp-md)">
+    <div class="post-hero__author-avatar">${p.initials}</div>
+    <div><div style="font-family:var(--fd);font-weight:600;color:var(--tp);font-size:var(--fs-sm)">${p.author}</div><div style="font-size:var(--fs-xs);color:var(--tm)">${p.authorRole}</div></div>
+  </div>
+</div>
+</section>
+<article class="post-body">${p.content}</article>
+<section class="padding-section" style="background:var(--bg-alt)">
+<div class="container">
+  <h2 style="margin-bottom:var(--sp-xl)">Related Articles</h2>
+  <div class="grid-3" style="grid-template-columns:repeat(${related.length},1fr)">
+    ${related.map(r => `
+      <div class="c-blog-card" onclick="navigate('/blog/${r.slug}')">
+        <div class="c-blog-card__image"><div class="c-blog-card__image-inner"><span style="font-family:var(--fd);font-weight:600;color:var(--tm)">${r.category}</span></div></div>
+        <div class="c-blog-card__body">
+          <div class="c-blog-card__meta"><span class="c-blog-card__category">${r.category}</span><span class="c-blog-card__date">${r.date}</span></div>
+          <h3 class="c-blog-card__title">${r.title}</h3>
+          <span class="c-blog-card__read-more">Read article ${icons.arrow}</span>
+        </div>
+      </div>
+    `).join('')}
+  </div>
+</div>
+</section>`;
+}
+
+// ============================================================
+// PRICING
+// ============================================================
+function pagePricing() {
+  return `
+<section class="page-hero">
+<div class="container">
+  <span class="c-badge">Pricing</span>
+  <h1>Simple, transparent pricing</h1>
+  <p>Start free and scale as you grow. No hidden fees, no surprises.</p>
+</div>
+</section>
+<section class="padding-section--large">
+<div class="container">
+  <div class="c-pricing-grid">
+    <div class="c-pricing-card">
+      <div class="c-pricing-card__name">Starter</div>
+      <div class="c-pricing-card__desc">For small teams exploring identity verification</div>
+      <div class="c-pricing-card__price">$299<span>/month</span></div>
+      <ul class="c-pricing-card__features">
+        <li>${icons.check} Up to 5,000 verifications/month</li>
+        <li>${icons.check} Liveness detection</li>
+        <li>${icons.check} 1:1 face matching</li>
+        <li>${icons.check} REST API access</li>
+        <li>${icons.check} Web SDK</li>
+        <li>${icons.check} Email support (24h SLA)</li>
+      </ul>
+      <a class="c-button c-button--secondary c-button--full" onclick="navigate('/demo')">Start Free Trial</a>
+    </div>
+    <div class="c-pricing-card c-pricing-card--featured">
+      <div class="c-pricing-card__name">Growth</div>
+      <div class="c-pricing-card__desc">For growing businesses with serious volume</div>
+      <div class="c-pricing-card__price">$899<span>/month</span></div>
+      <ul class="c-pricing-card__features">
+        <li>${icons.check} Up to 50,000 verifications/month</li>
+        <li>${icons.check} Everything in Starter</li>
+        <li>${icons.check} 1:N face search</li>
+        <li>${icons.check} Age estimation</li>
+        <li>${icons.check} Mobile SDKs (iOS & Android)</li>
+        <li>${icons.check} Priority support (4h SLA)</li>
+        <li>${icons.check} Custom match thresholds</li>
+      </ul>
+      <a class="c-button c-button--primary c-button--full" onclick="navigate('/demo')">Start Free Trial</a>
+    </div>
+    <div class="c-pricing-card">
+      <div class="c-pricing-card__name">Enterprise</div>
+      <div class="c-pricing-card__desc">For organisations that need full control</div>
+      <div class="c-pricing-card__price">Custom</div>
+      <ul class="c-pricing-card__features">
+        <li>${icons.check} Unlimited verifications</li>
+        <li>${icons.check} Everything in Growth</li>
+        <li>${icons.check} On-premise deployment</li>
+        <li>${icons.check} Custom SLA (99.99% uptime)</li>
+        <li>${icons.check} Dedicated account manager</li>
+        <li>${icons.check} 24/7 phone support</li>
+        <li>${icons.check} SSO & RBAC</li>
+        <li>${icons.check} Custom model training</li>
+      </ul>
+      <a class="c-button c-button--secondary c-button--full" onclick="navigate('/contact')">Contact Sales</a>
+    </div>
+  </div>
+</div>
+</section>
+<section class="padding-section--large" style="background:var(--bg-alt)">
+<div class="container">
+  <div class="c-features__header"><h2>Frequently asked questions</h2></div>
+  <div style="max-width:700px;margin:0 auto">
+    ${[
+      {q:'Is there a free trial?',a:'Yes. All plans include a 14-day sandbox environment with full API access and up to 1,000 free verifications. No credit card required.'},
+      {q:'Can I switch plans at any time?',a:'Absolutely. You can upgrade or downgrade your plan at any time. Changes take effect at the start of your next billing cycle.'},
+      {q:'What happens if I exceed my verification limit?',a:'We\'ll notify you when you reach 80% of your limit. Additional verifications are billed at the per-verification rate for your plan.'},
+      {q:'Do you offer annual billing?',a:'Yes. Annual billing includes a 20% discount compared to monthly pricing. Contact our sales team for details.'}
+    ].map(f => `
+      <div class="c-faq__item">
+        <button class="c-faq__question" onclick="this.parentElement.classList.toggle('is-open')">${f.q}<span class="c-faq__icon">${icons.plus}</span></button>
+        <div class="c-faq__answer"><div class="c-faq__answer-inner">${f.a}</div></div>
+      </div>
+    `).join('')}
+  </div>
+</div>
+</section>
+<section class="padding-section--large"><div class="container"><div class="c-cta-block c-cta-block--dark"><div class="c-cta-block__content"><h2>Need a custom plan?</h2><p>We work with organisations of all sizes. Let's find the right solution for your needs.</p><div class="c-cta-block__actions"><a class="c-button c-button--primary c-button--large" onclick="navigate('/contact')">Contact Sales ${icons.arrow}</a></div></div></div></div></section>`;
+}
+
+// ============================================================
+// ABOUT
+// ============================================================
+function pageAbout() {
+  return `
+<section class="page-hero">
+<div class="container">
+  <span class="c-badge">About NoahFace</span>
+  <h1>We're building trust at scale</h1>
+  <p>NoahFace is on a mission to make identity verification fast, fair, and frictionless — for everyone.</p>
+</div>
+</section>
+<section class="padding-section">
+<div class="container">
+  <div class="grid-2">
+    <div class="text-block">
+      <h2>Our Mission</h2>
+      <p>We believe that verifying who someone is should be as easy as looking them in the eye. Our technology makes that possible — at enterprise scale, with zero compromise on accuracy or privacy. Founded in Sydney in 2018, NoahFace now processes over 10 million verifications daily across 50+ countries.</p>
+    </div>
+    <div style="width:100%;aspect-ratio:4/3;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);display:flex;align-items:center;justify-content:center;color:var(--tm);font-size:var(--fs-sm)">[Team / Office Image]</div>
+  </div>
+</div>
+</section>
+<section class="padding-section" style="background:var(--bg-alt)">
+<div class="container">
+  <h2 style="margin-bottom:var(--sp-xl)">Our Journey</h2>
+  <div class="c-timeline" style="max-width:600px">
+    ${[
+      {year:'2018',title:'Founded in Sydney',text:'Noah Clarke and Sarah Kim founded NoahFace with a vision to democratise facial recognition for enterprise applications.'},
+      {year:'2020',title:'First Enterprise Client',text:'Onboarded our first major enterprise client, processing 50,000 verifications daily within three months of deployment.'},
+      {year:'2022',title:'Global Expansion',text:'Expanded to 30+ countries. Launched on-premise deployment option for government clients requiring full data sovereignty.'},
+      {year:'2024',title:'10M+ Verifications Per Day',text:'Processing over 10 million verifications daily. SOC 2 Type II certified. Secured Series B funding to accelerate R&D.'}
+    ].map(m => `
+      <div class="c-timeline__item">
+        <div class="c-timeline__dot"></div>
+        <div class="c-timeline__year">${m.year}</div>
+        <div class="c-timeline__title">${m.title}</div>
+        <div class="c-timeline__text">${m.text}</div>
+      </div>
+    `).join('')}
+  </div>
+</div>
+</section>
+<section class="padding-section">
+<div class="container">
+  <div class="c-features__header"><h2>Leadership Team</h2><p style="margin-top:.75rem">The people building the future of identity verification.</p></div>
+  <div class="grid-4">
+    ${[
+      {initials:'NC',name:'Noah Clarke',role:'Co-Founder & CEO'},
+      {initials:'SK',name:'Sarah Kim',role:'Co-Founder & CTO'},
+      {initials:'JO',name:'James Oduya',role:'Chief Product Officer'},
+      {initials:'PM',name:'Priya Mehta',role:'Head of Sales'}
+    ].map(t => `
+      <div class="c-team-card">
+        <div class="c-team-card__photo">${t.initials}</div>
+        <div class="c-team-card__name">${t.name}</div>
+        <div class="c-team-card__role">${t.role}</div>
+        <span class="c-team-card__link">LinkedIn &rarr;</span>
+      </div>
+    `).join('')}
+  </div>
+</div>
+</section>
+<section class="padding-section" style="background:var(--bg-alt)">
+<div class="container">
+  <div class="c-features__header"><h2>Our Values</h2></div>
+  <div class="grid-3">
+    ${[
+      {icon:icons.target,title:'Accuracy First',desc:'We obsess over precision because identity verification leaves no room for error. Every model update is benchmarked against the highest standards.'},
+      {icon:icons.shield,title:'Privacy by Design',desc:'Data minimisation, encryption at rest and in transit, and full compliance with global privacy regulations including GDPR and CCPA.'},
+      {icon:icons.bolt,title:'Continuous Innovation',desc:'We ship weekly, benchmark constantly, and never stop improving our models. Our R&D team publishes regularly at top-tier conferences.'}
+    ].map(v => `
+      <div class="c-value-card">
+        <div class="c-value-card__icon">${v.icon}</div>
+        <h3>${v.title}</h3>
+        <p>${v.desc}</p>
+      </div>
+    `).join('')}
+  </div>
+</div>
+</section>
+<section class="padding-section">
+<div class="container">
+  <div class="careers-cta" onclick="navigate('/contact')">
+    <h3>Join the team shaping the future of identity</h3>
+    <p>We're hiring across engineering, product, and go-to-market. Come build something that matters.</p>
+    <a class="c-button c-button--primary">View Open Positions ${icons.arrow}</a>
+  </div>
+</div>
+</section>
+<section class="padding-section--large"><div class="container"><div class="c-cta-block c-cta-block--dark"><div class="c-cta-block__content"><h2>Want to learn more?</h2><p>We'd love to hear from you. Reach out to explore partnership or investment opportunities.</p><div class="c-cta-block__actions"><a class="c-button c-button--primary c-button--large" onclick="navigate('/contact')">Get in Touch ${icons.arrow}</a></div></div></div></div></section>`;
+}
+
+// ============================================================
+// CONTACT
+// ============================================================
+function pageContact() {
+  return `
+<section class="page-hero">
+<div class="container">
+  <span class="c-badge">Contact</span>
+  <h1>Let's talk.</h1>
+  <p>Whether you're exploring identity verification for the first time or ready to scale, our team is here to help.</p>
+</div>
+</section>
+<section class="padding-section--large">
+<div class="container">
+  <div class="grid-2" style="gap:var(--sp-2xl)">
+    <div>
+      <div class="c-form" id="contactForm">
+        <h3 style="margin-bottom:var(--sp-lg)">Send us a message</h3>
+        <form onsubmit="handleContactSubmit(event)">
+          <div class="c-form__row">
+            <div class="c-form__group">
+              <label class="c-form__label">Name *</label>
+              <input class="c-form__input" type="text" placeholder="John Smith" required>
+            </div>
+            <div class="c-form__group">
+              <label class="c-form__label">Work Email *</label>
+              <input class="c-form__input" type="email" placeholder="john@company.com" required>
+            </div>
+          </div>
+          <div class="c-form__row">
+            <div class="c-form__group">
+              <label class="c-form__label">Company *</label>
+              <input class="c-form__input" type="text" placeholder="Acme Corp" required>
+            </div>
+            <div class="c-form__group">
+              <label class="c-form__label">Country</label>
+              <select class="c-form__select">
+                <option value="">Select country</option>
+                <option>Australia</option><option>United States</option><option>United Kingdom</option>
+                <option>Singapore</option><option>Germany</option><option>Japan</option><option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="c-form__group">
+            <label class="c-form__label">Message</label>
+            <textarea class="c-form__textarea" placeholder="Tell us about your use case..."></textarea>
+          </div>
+          <button type="submit" class="c-button c-button--primary c-button--large c-button--full">Send Message ${icons.arrow}</button>
+        </form>
+      </div>
+    </div>
+    <div>
+      <div class="c-contact-info">
+        <div class="c-contact-info__item">
+          <div class="c-contact-info__icon">${icons.mail}</div>
+          <div><div class="c-contact-info__label">Email</div><div class="c-contact-info__value">hello@noahface.com</div></div>
+        </div>
+        <div class="c-contact-info__item">
+          <div class="c-contact-info__icon">${icons.phone}</div>
+          <div><div class="c-contact-info__label">Phone</div><div class="c-contact-info__value">+61 2 9000 1234</div></div>
+        </div>
+        <div class="c-contact-info__item">
+          <div class="c-contact-info__icon">${icons.mapPin}</div>
+          <div><div class="c-contact-info__label">Address</div><div class="c-contact-info__value">100 Tech Blvd<br>Sydney NSW 2000, Australia</div></div>
+        </div>
+        <div style="margin-top:var(--sp-md)">
+          <div class="c-contact-info__label" style="margin-bottom:var(--sp-sm)">Follow Us</div>
+          <div class="c-footer__social">
+            <a href="#" onclick="event.preventDefault()" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.064 2.064 0 1 1 0-4.128 2.064 2.064 0 0 1 0 4.128z"/></svg></a>
+            <a href="#" onclick="event.preventDefault()" aria-label="Twitter"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <div class="c-map-placeholder" style="margin-top:var(--sp-xl)">
+        <span>[Google Maps embed goes here]</span>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+<section class="padding-section--large" style="background:var(--bg-alt)">
+<div class="container">
+  <div class="c-features__header"><h2>Frequently Asked Questions</h2></div>
+  <div style="max-width:700px;margin:0 auto">
+    ${[
+      {q:'How does pricing work?',a:'We offer flexible pricing based on verification volume. Plans start from $299/month for small teams, with enterprise pricing available for high-volume deployments. Contact us for a custom quote.'},
+      {q:'What integrations do you support?',a:'NoahFace provides REST APIs, SDKs for iOS/Android/Web/Flutter, and pre-built integrations with Salesforce, Okta, Auth0, and major CRM and identity platforms.'},
+      {q:'How secure is the platform?',a:'SOC 2 Type II certified. AES-256 encryption at rest, TLS 1.3 in transit. On-premise deployment available for full data sovereignty. GDPR, CCPA, and HIPAA compliant.'},
+      {q:'Is there a free trial?',a:'Yes — we offer a 14-day sandbox environment with full API access and up to 1,000 free verifications. No credit card required to get started.'},
+      {q:'What support do you provide?',a:'All plans include email support with 24-hour SLA. Enterprise plans include dedicated account management, 24/7 phone support, and custom SLA options.'}
+    ].map(f => `
+      <div class="c-faq__item">
+        <button class="c-faq__question" onclick="this.parentElement.classList.toggle('is-open')">${f.q}<span class="c-faq__icon">${icons.plus}</span></button>
+        <div class="c-faq__answer"><div class="c-faq__answer-inner">${f.a}</div></div>
+      </div>
+    `).join('')}
+  </div>
+</div>
+</section>`;
+}
+
+function handleContactSubmit(e) {
+  e.preventDefault();
+  const form = document.getElementById('contactForm');
+  form.innerHTML = `
+    <div class="form-success">
+      <div class="form-success__icon">${icons.check}</div>
+      <h3>Message sent successfully</h3>
+      <p>Thank you for reaching out. Our team will get back to you within 24 hours.</p>
+      <a class="c-button c-button--secondary" style="margin-top:var(--sp-lg)" onclick="navigate('/')">Back to Home</a>
+    </div>
+  `;
+}
+
+// ============================================================
+// RESOURCES
+// ============================================================
+function pageResources() {
+  return `
+<section class="page-hero">
+<div class="container">
+  <span class="c-badge">Resources</span>
+  <h1>Everything you need to succeed</h1>
+  <p>Documentation, guides, case studies, and more to help you get the most out of NoahFace.</p>
+</div>
+</section>
+<section class="padding-section--large">
+<div class="container">
+  <div class="grid-3">
+    ${[
+      {tag:'Documentation',title:'API Reference',desc:'Complete API documentation with code examples, authentication guides, and endpoint references for all NoahFace services.'},
+      {tag:'Documentation',title:'SDK Guides',desc:'Step-by-step integration guides for iOS, Android, Web, Flutter, and server-side SDKs. Get up and running in minutes.'},
+      {tag:'Case Study',title:'Meridian Bank: 82% Faster KYC',desc:'How Meridian Bank transformed their customer onboarding with automated facial recognition and reduced compliance costs.'},
+      {tag:'Whitepaper',title:'Security Architecture',desc:'Deep dive into NoahFace\'s security architecture, encryption standards, and compliance certifications.'},
+      {tag:'Webinar',title:'Liveness Detection Best Practices',desc:'On-demand webinar covering the latest advances in anti-spoofing technology and how to evaluate solutions.'},
+      {tag:'Guide',title:'Integration Checklist',desc:'A comprehensive checklist for deploying NoahFace in production, covering security, performance, and compliance requirements.'}
+    ].map(r => `
+      <div class="c-resource-card">
+        <div class="c-resource-card__tag">${r.tag}</div>
+        <h3>${r.title}</h3>
+        <p>${r.desc}</p>
+        <span style="display:inline-flex;align-items:center;gap:.3rem;color:var(--accent);font-size:var(--fs-sm);font-weight:500;margin-top:var(--sp-md);cursor:pointer">View resource ${icons.arrow}</span>
+      </div>
+    `).join('')}
+  </div>
+</div>
+</section>
+<section class="padding-section--large" style="background:var(--bg-alt)">
+<div class="container">
+  <div class="c-features__header"><h2>Latest from the blog</h2></div>
+  <div class="grid-3">
+    ${posts.map(p => `
+      <div class="c-blog-card" onclick="navigate('/blog/${p.slug}')">
+        <div class="c-blog-card__image"><div class="c-blog-card__image-inner"><span style="font-family:var(--fd);font-weight:600;color:var(--tm)">${p.category}</span></div></div>
+        <div class="c-blog-card__body">
+          <div class="c-blog-card__meta"><span class="c-blog-card__category">${p.category}</span><span class="c-blog-card__date">${p.date}</span></div>
+          <h3 class="c-blog-card__title">${p.title}</h3>
+          <span class="c-blog-card__read-more">Read article ${icons.arrow}</span>
+        </div>
+      </div>
+    `).join('')}
+  </div>
+  <div style="text-align:center;margin-top:var(--sp-xl)"><a class="c-button c-button--secondary" onclick="navigate('/blog')">View All Articles ${icons.arrow}</a></div>
+</div>
+</section>`;
+}
+
+// ============================================================
+// DEMO / LANDING PAGE
+// ============================================================
+function pageDemo() {
+  return `
+<section class="page-hero" style="padding-bottom:var(--sp-xl)">
+<div class="container">
+  <h1>See NoahFace in action</h1>
+  <p>Book a personalised demo with our team. We'll show you how NoahFace can solve your specific identity verification challenges.</p>
+</div>
+</section>
+<section class="padding-section--large">
+<div class="container" style="display:flex;justify-content:center">
+  <div class="c-landing-form" id="demoForm">
+    <h3>Book your demo</h3>
+    <form onsubmit="handleDemoSubmit(event)">
+      <div class="c-form__group">
+        <label class="c-form__label">Full Name *</label>
+        <input class="c-form__input" type="text" placeholder="John Smith" required>
+      </div>
+      <div class="c-form__group">
+        <label class="c-form__label">Work Email *</label>
+        <input class="c-form__input" type="email" placeholder="john@company.com" required>
+      </div>
+      <div class="c-form__group">
+        <label class="c-form__label">Company *</label>
+        <input class="c-form__input" type="text" placeholder="Acme Corp" required>
+      </div>
+      <div class="c-form__group">
+        <label class="c-form__label">Company Size</label>
+        <select class="c-form__select">
+          <option value="">Select size</option>
+          <option>1-10 employees</option><option>11-50 employees</option>
+          <option>51-200 employees</option><option>201-1000 employees</option>
+          <option>1000+ employees</option>
+        </select>
+      </div>
+      <button type="submit" class="c-button c-button--primary c-button--large c-button--full">Request Demo ${icons.arrow}</button>
+      <p style="text-align:center;font-size:var(--fs-xs);color:var(--tm);margin-top:var(--sp-sm)">No credit card required. We'll be in touch within 24 hours.</p>
+    </form>
+  </div>
+</div>
+</section>
+<section class="padding-section" style="background:var(--bg-alt)">
+<div class="container">
+  <div class="c-stats__grid" style="max-width:900px;margin:0 auto">
+    <div class="c-stat"><div class="c-stat__number">30 min</div><div class="c-stat__label">Average demo length</div></div>
+    <div class="c-stat"><div class="c-stat__number">24h</div><div class="c-stat__label">Response time</div></div>
+    <div class="c-stat"><div class="c-stat__number">Free</div><div class="c-stat__label">No commitment</div></div>
+  </div>
+</div>
+</section>`;
+}
+
+function handleDemoSubmit(e) {
+  e.preventDefault();
+  const form = document.getElementById('demoForm');
+  form.innerHTML = `
+    <div class="form-success">
+      <div class="form-success__icon">${icons.check}</div>
+      <h3>Demo requested!</h3>
+      <p>Thank you! Our team will reach out within 24 hours to schedule your personalised demo.</p>
+      <a class="c-button c-button--secondary" style="margin-top:var(--sp-lg)" onclick="navigate('/')">Back to Home</a>
+    </div>
+  `;
+}
+
+// ============================================================
+// THANK YOU PAGE
+// ============================================================
+function pageThankYou() {
+  return `
+<section class="page-hero" style="min-height:60vh;display:flex;align-items:center">
+<div class="container" style="text-align:center">
+  <div class="form-success__icon" style="margin:0 auto var(--sp-lg);width:80px;height:80px">${icons.check}</div>
+  <h1>Thank you!</h1>
+  <p style="margin-top:var(--sp-sm);font-size:var(--fs-lg);color:var(--tm);max-width:500px;margin-left:auto;margin-right:auto">Your submission has been received. Our team will be in touch shortly.</p>
+  <a class="c-button c-button--primary c-button--large" style="margin-top:var(--sp-xl)" onclick="navigate('/')">Back to Home ${icons.arrow}</a>
+</div>
+</section>`;
+}
+
+// ============================================================
+// 404
+// ============================================================
+function pageNotFound() {
+  return `
+<section class="page-hero" style="min-height:60vh;display:flex;align-items:center">
+<div class="container" style="text-align:center">
+  <div style="font-size:6rem;font-family:var(--fd);font-weight:800;color:var(--accent);opacity:.3">404</div>
+  <h1>Page not found</h1>
+  <p style="margin-top:var(--sp-sm);color:var(--tm)">The page you're looking for doesn't exist or has been moved.</p>
+  <a class="c-button c-button--primary c-button--large" style="margin-top:var(--sp-xl)" onclick="navigate('/')">Go Home ${icons.arrow}</a>
+</div>
+</section>`;
+}
+
+// ============================================================
+// ROUTER — RENDER
+// ============================================================
+function renderPage() {
+  const app = document.getElementById('app');
+  const footer = document.getElementById('mainFooter');
+  const nav = document.getElementById('mainNav');
+  const route = currentRoute;
+
+  // Landing page variant
+  const isLanding = route === '/demo';
+  document.body.classList.toggle('page-landing', isLanding);
+  footer.style.display = isLanding ? 'none' : '';
+
+  let html = '';
+  switch(route) {
+    case '/': case '/home': html = pageHome(); break;
+    case '/solutions': html = pageSolutions(); break;
+    case '/product': html = pageProduct(); break;
+    case '/pricing': html = pagePricing(); break;
+    case '/blog': html = pageBlog(); break;
+    case '/about': html = pageAbout(); break;
+    case '/contact': html = pageContact(); break;
+    case '/resources': html = pageResources(); break;
+    case '/demo': html = pageDemo(); break;
+    case '/thank-you': html = pageThankYou(); break;
+    default:
+      if (route.startsWith('/solutions/')) html = pageSolutionDetail(route.replace('/solutions/',''));
+      else if (route.startsWith('/product/')) html = pageFeatureDetail(route.replace('/product/',''));
+      else if (route.startsWith('/blog/')) html = pageBlogPost(route.replace('/blog/',''));
+      else html = pageNotFound();
+  }
+  app.innerHTML = html;
+  updateNavState();
+}
+
+// ============================================================
+// MOBILE MENU
+// ============================================================
+const hamburger = document.getElementById('hamburger');
+const mobileOverlay = document.getElementById('mobileOverlay');
+
+hamburger.addEventListener('click', () => {
+  const isOpen = hamburger.classList.toggle('is-open');
+  mobileOverlay.classList.toggle('is-open');
+  document.body.style.overflow = isOpen ? 'hidden' : '';
+});
+
+function closeMobile() {
+  hamburger.classList.remove('is-open');
+  mobileOverlay.classList.remove('is-open');
+  document.body.style.overflow = '';
+}
+
+// ============================================================
+// STICKY NAV
+// ============================================================
+window.addEventListener('scroll', () => {
+  document.getElementById('mainNav').classList.toggle('is-scrolled', window.pageYOffset > 60);
+}, { passive: true });
+
+// ============================================================
+// HASH ROUTING
+// ============================================================
+function handleHashChange() {
+  const hash = window.location.hash.replace('#','') || '/';
+  if (hash !== currentRoute) {
+    currentRoute = hash;
+    renderPage();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+}
+
+window.addEventListener('hashchange', handleHashChange);
+
+// ============================================================
+// INIT
+// ============================================================
+(function init() {
+  const hash = window.location.hash.replace('#','') || '/';
+  currentRoute = hash;
+  renderPage();
+})();
+</script>
+</body>
+</html>
